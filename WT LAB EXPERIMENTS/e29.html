@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Background Image Example</title>
+    <!-- Internal CSS using style tag -->
+    <style>
+        body {
+            background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .content {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            margin: 50px auto;
+            max-width: 800px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #fff;
+        }
+        
+        .box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #4CAF50;
+        }
+        
+        code {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px;
+            border-radius: 5px;
+            display: block;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Background Image with Internal CSS</h1>
+        
+        <div class="box">
+            <h2>CSS Code Used:</h2>
+            <code>
+                body {
+                    background-image: url('https://images.unsplash.com/photo-url.jpg');
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                    background-repeat: no-repeat;
+                }
+            </code>
+        </div>
+        
+        <div class="box">
+            <h2>Properties Explained:</h2>
+            <ul>
+                <li><strong>background-image:</strong> Sets the image URL</li>
+                <li><strong>background-size: cover:</strong> Scales image to cover entire area</li>
+                <li><strong>background-position: center:</strong> Centers the image</li>
+                <li><strong>background-attachment: fixed:</strong> Creates parallax effect</li>
+                <li><strong>background-repeat: no-repeat:</strong> Prevents tiling</li>
+            </ul>
+        </div>
+        
+        <div class="box">
+            <h2>Try Different Images:</h2>
+            <p>Replace the URL in the style tag with these:</p>
+            <code>
+                /* Mountain */
+                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1350&q=80')
+                
+                /* Beach */
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1350&q=80')
+                
+                /* Forest */
+                url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1350&q=80')
+            </code>
+        </div>
+        
+        <p style="text-align: center; margin-top: 30px;">
+            <strong>Note:</strong> The background image is set using internal CSS in the &lt;style&gt; tag
+        </p>
+    </div>
+</body>
+</html>

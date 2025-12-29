@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated GIF Background</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-container">
+        <!-- This is where the GIF background will be -->
+    </div>
+    
+    <div class="content">
+        <h1>Animated GIF Background</h1>
+        
+        <div class="controls">
+            <h2>Adjust GIF Properties</h2>
+            
+            <div class="control-group">
+                <label for="height">Height:</label>
+                <input type="range" id="height" min="50" max="200" value="100">
+                <span id="heightValue">100%</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="width">Width:</label>
+                <input type="range" id="width" min="50" max="200" value="100">
+                <span id="widthValue">100%</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="opacity">Opacity:</label>
+                <input type="range" id="opacity" min="0" max="100" value="100">
+                <span id="opacityValue">100%</span>
+            </div>
+            
+            <div class="control-group">
+                <label for="speed">Animation Speed:</label>
+                <input type="range" id="speed" min="1" max="10" value="5">
+                <span id="speedValue">Normal</span>
+            </div>
+            
+            <button id="resetBtn">Reset All</button>
+        </div>
+        
+        <div class="info">
+            <h3>Properties Being Controlled:</h3>
+            <ul>
+                <li><strong>Height & Width:</strong> Changes the size of the GIF</li>
+                <li><strong>Opacity:</strong> Controls transparency (0% = invisible, 100% = fully visible)</li>
+                <li><strong>Animation Speed:</strong> Controls how fast the GIF plays</li>
+                <li><strong>Transition:</strong> Smooth animation when changing properties</li>
+            </ul>
+            
+            <div class="css-example">
+                <h4>CSS Properties Used:</h4>
+                <code>
+                    background-image: url('animated.gif');<br>
+                    background-size: 100% 100%;<br>
+                    opacity: 1;<br>
+                    transition: all 0.5s ease;<br>
+                    animation: pulse 2s infinite;
+                </code>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get elements
+        const bgContainer = document.querySelector('.background-container');
+        const heightSlider = document.getElementById('height');
+        const widthSlider = document.getElementById('width');
+        const opacitySlider = document.getElementById('opacity');
+        const speedSlider = document.getElementById('speed');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Display values
+        const heightValue = document.getElementById('heightValue');
+        const widthValue = document.getElementById('widthValue');
+        const opacityValue = document.getElementById('opacityValue');
+        const speedValue = document.getElementById('speedValue');
+        
+        // Set GIF background (using a free animated GIF URL)
+        bgContainer.style.backgroundImage = "url('https://media.giphy.com/media/xT0GqH01ZyKwd3aT3G/giphy.gif')";
+        
+        // Update height
+        heightSlider.addEventListener('input', function() {
+            const value = this.value + '%';
+            bgContainer.style.height = value;
+            heightValue.textContent = value;
+        });
+        
+        // Update width
+        widthSlider.addEventListener('input', function() {
+            const value = this.value + '%';
+            bgContainer.style.width = value;
+            widthValue.textContent = value;
+        });
+        
+        // Update opacity
+        opacitySlider.addEventListener('input', function() {
+            const value = this.value / 100;
+            bgContainer.style.opacity = value;
+            opacityValue.textContent = this.value + '%';
+        });
+        
+        // Update animation speed
+        speedSlider.addEventListener('input', function() {
+            const value = this.value;
+            let speedText = '';
+            
+            if (value <= 3) {
+                speedText = 'Slow';
+                bgContainer.style.animationDuration = '3s';
+            } else if (value <= 7) {
+                speedText = 'Normal';
+                bgContainer.style.animationDuration = '2s';
+            } else {
+                speedText = 'Fast';
+                bgContainer.style.animationDuration = '1s';
+            }
+            
+            speedValue.textContent = speedText;
+        });
+        
+        // Reset all to default
+        resetBtn.addEventListener('click', function() {
+            heightSlider.value = 100;
+            widthSlider.value = 100;
+            opacitySlider.value = 100;
+            speedSlider.value = 5;
+            
+            bgContainer.style.height = '100%';
+            bgContainer.style.width = '100%';
+            bgContainer.style.opacity = '1';
+            bgContainer.style.animationDuration = '2s';
+            
+            heightValue.textContent = '100%';
+            widthValue.textContent = '100%';
+            opacityValue.textContent = '100%';
+            speedValue.textContent = 'Normal';
+        });
+        
+        // Initialize values
+        heightSlider.dispatchEvent(new Event('input'));
+        widthSlider.dispatchEvent(new Event('input'));
+        opacitySlider.dispatchEvent(new Event('input'));
+        speedSlider.dispatchEvent(new Event('input'));
+    </script>
+</body>
+</html>

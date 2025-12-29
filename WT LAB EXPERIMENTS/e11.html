@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Picture Slider</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: rgba(255, 255, 255, 0.93);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #1a2a6c;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #b21f1f;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            transform: scale(1.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .slide-img {
+            max-width: 100%;
+            max-height: 70%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-caption {
+            background-color: rgba(26, 42, 108, 0.85);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            max-width: 80%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .slide-caption h3 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .slide-caption p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .radio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .radio-control {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .radio-control input {
+            display: none;
+        }
+        
+        .radio-indicator {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 3px solid #1a2a6c;
+            margin-right: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .radio-control input:checked + .radio-indicator {
+            background-color: #1a2a6c;
+            box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.2);
+        }
+        
+        .radio-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a2a6c;
+            transition: color 0.3s ease;
+        }
+        
+        .radio-control input:checked ~ .radio-label {
+            color: #b21f1f;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-prev::before {
+            content: "←";
+            font-weight: bold;
+        }
+        
+        .btn-next::after {
+            content: "→";
+            font-weight: bold;
+        }
+        
+        .auto-play-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .toggle-label {
+            font-weight: 600;
+            color: #1a2a6c;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .toggle-slider {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f);
+        }
+        
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #fdbb2d;
+        }
+        
+        .instructions h3 {
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .instructions p {
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .slider-container {
+                height: 400px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .radio-controls {
+                padding: 12px 15px;
+                border-radius: 15px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .slider-container {
+                height: 300px;
+            }
+            
+            .slide-caption h3 {
+                font-size: 1.4rem;
+            }
+            
+            .slide-caption p {
+                font-size: 0.9rem;
+            }
+            
+            .radio-label {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Picture Slider Gallery</h1>
+            <p class="subtitle">Select images using radio buttons or navigation controls</p>
+        </header>
+        
+        <div class="slider-container">
+            <div class="slider">
+                <!-- Slides will be dynamically added here -->
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="radio-controls">
+                <!-- Radio buttons will be dynamically added here -->
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-prev">Previous</button>
+                <button class="btn btn-next">Next</button>
+            </div>
+            
+            <div class="auto-play-control">
+                <span class="toggle-label">Auto Play</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="autoPlayToggle" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How to Use This Slider</h3>
+            <p>1. Use the radio buttons to directly select any image in the slider.</p>
+            <p>2. Use the Previous and Next buttons to navigate through images.</p>
+            <p>3. Enable or disable auto-play using the toggle switch.</p>
+            <p>4. Each image transition includes smooth fade and scale animation effects.</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Interactive Picture Slider with Animation Effects | Created with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        // Image data for the slider
+        const sliderData = [
+            {
+                id: 1,
+                title: "Mountain Landscape",
+                description: "Majestic peaks touching the sky",
+                color: "#4a6fa5",
+                imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                title: "Ocean Sunset",
+                description: "Golden hour by the sea",
+                color: "#ff7e5f",
+                imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 3,
+                title: "Forest Pathway",
+                description: "A serene walk through the woods",
+                color: "#2d5a27",
+                imageUrl: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w-1350&q=80"
+            },
+            {
+                id: 4,
+                title: "Desert Dunes",
+                description: "Golden sands stretching to the horizon",
+                color: "#c2b280",
+                imageUrl: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 5,
+                title: "Northern Lights",
+                description: "Aurora borealis in the night sky",
+                color: "#4ecdc4",
+                imageUrl: "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        // DOM Elements
+        const slider = document.querySelector('.slider');
+        const radioControls = document.querySelector('.radio-controls');
+        const prevButton = document.querySelector('.btn-prev');
+        const nextButton = document.querySelector('.btn-next');
+        const autoPlayToggle = document.getElementById('autoPlayToggle');
+
+        // Slider state
+        let currentSlide = 0;
+        let slideInterval;
+        const slideDuration = 4000; // 4 seconds
+        let isAutoPlay = true;
+
+        // Initialize the slider
+        function initSlider() {
+            // Create slides
+            sliderData.forEach((slideData, index) => {
+                // Create slide element
+                const slide = document.createElement('div');
+                slide.className = `slide ${index === 0 ? 'active' : ''}`;
+                slide.dataset.id = slideData.id;
+                
+                // Create image element
+                const img = document.createElement('img');
+                img.className = 'slide-img';
+                img.src = slideData.imageUrl;
+                img.alt = slideData.title;
+                
+                // Create caption element
+                const caption = document.createElement('div');
+                caption.className = 'slide-caption';
+                caption.innerHTML = `
+                    <h3>${slideData.title}</h3>
+                    <p>${slideData.description}</p>
+                `;
+                
+                // Append elements to slide
+                slide.appendChild(img);
+                slide.appendChild(caption);
+                
+                // Append slide to slider
+                slider.appendChild(slide);
+                
+                // Create radio button for this slide
+                const radioControl = document.createElement('label');
+                radioControl.className = 'radio-control';
+                
+                const radioInput = document.createElement('input');
+                radioInput.type = 'radio';
+                radioInput.name = 'slide-selector';
+                radioInput.value = index;
+                if (index === 0) radioInput.checked = true;
+                
+                const radioIndicator = document.createElement('div');
+                radioIndicator.className = 'radio-indicator';
+                
+                const radioLabel = document.createElement('span');
+                radioLabel.className = 'radio-label';
+                radioLabel.textContent = slideData.title;
+                
+                // Add event listener to radio button
+                radioInput.addEventListener('change', () => {
+                    goToSlide(index);
+                    resetAutoPlay();
+                });
+                
+                radioControl.appendChild(radioInput);
+                radioControl.appendChild(radioIndicator);
+                radioControl.appendChild(radioLabel);
+                
+                radioControls.appendChild(radioControl);
+            });
+            
+            // Start auto-play if enabled
+            if (isAutoPlay) {
+                startAutoPlay();
+            }
+        }
+
+        // Go to specific slide
+        function goToSlide(slideIndex) {
+            // Update current slide index
+            currentSlide = slideIndex;
+            
+            // Update active slide
+            const slides = document.querySelectorAll('.slide');
+            const radioButtons = document.querySelectorAll('input[name="slide-selector"]');
+            
+            slides.forEach((slide, index) => {
+                if (index === slideIndex) {
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+            
+            // Update radio button
+            radioButtons[slideIndex].checked = true;
+        }
+
+        // Go to next slide
+        function nextSlide() {
+            const nextIndex = (currentSlide + 1) % sliderData.length;
+            goToSlide(nextIndex);
+        }
+
+        // Go to previous slide
+        function prevSlide() {
+            const prevIndex = (currentSlide - 1 + sliderData.length) % sliderData.length;
+            goToSlide(prevIndex);
+        }
+
+        // Start auto-play
+        function startAutoPlay() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, slideDuration);
+            isAutoPlay = true;
+        }
+
+        // Stop auto-play
+        function stopAutoPlay() {
+            clearInterval(slideInterval);
+            isAutoPlay = false;
+        }
+
+        // Reset auto-play timer
+        function resetAutoPlay() {
+            if (isAutoPlay) {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+        }
+
+        // Event Listeners
+        prevButton.addEventListener('click', () => {
+            prevSlide();
+            resetAutoPlay();
+        });
+        
+        nextButton.addEventListener('click', () => {
+            nextSlide();
+            resetAutoPlay();
+        });
+
+        // Auto-play toggle
+        autoPlayToggle.addEventListener('change', function() {
+            if (this.checked) {
+                startAutoPlay();
+            } else {
+                stopAutoPlay();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+                resetAutoPlay();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+                resetAutoPlay();
+            } else if (e.key >= '1' && e.key <= String(sliderData.length)) {
+                const slideIndex = parseInt(e.key) - 1;
+                goToSlide(slideIndex);
+                resetAutoPlay();
+            }
+        });
+
+        // Initialize slider when page loads
+        document.addEventListener('DOMContentLoaded', initSlider);
+    </script>
+</body>
+</html>

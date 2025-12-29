@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Float Overlap Example</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <h1>Float Overlap Example</h1>
+        
+        <div class="container">
+            <!-- First floated element -->
+            <div class="floating-box box1">
+                <h3>Box 1</h3>
+                <p>This is the first box floated left</p>
+            </div>
+            
+            <!-- Second floated element that overlaps -->
+            <div class="floating-box box2">
+                <h3>Box 2</h3>
+                <p>This box overlaps Box 1 using float positioning</p>
+            </div>
+            
+            <!-- Clearfix to contain floats -->
+            <div class="clearfix"></div>
+        </div>
+        
+        <div class="content">
+            <p>This text flows around the floated boxes. Notice how Box 2 overlaps Box 1 because we used float positioning with specific margins.</p>
+            <p>The overlap is created by using negative margin-left on the second floated element.</p>
+        </div>
+    </div>
+</body>
+</html>

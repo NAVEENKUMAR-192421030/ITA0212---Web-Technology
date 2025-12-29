@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Number Operations</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .operation {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        input, button {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        
+        button:hover {
+            background-color: #45a049;
+        }
+        
+        .result {
+            background-color: #e8f4f8;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>JavaScript Number Operations</h1>
+        
+        <!-- 1. Exponential Value -->
+        <div class="operation">
+            <h3>1. Exponential Value</h3>
+            <p>Calculate <code>base<sup>exponent</sup></code></p>
+            <input type="number" id="base" placeholder="Enter base" value="2">
+            <input type="number" id="exponent" placeholder="Enter exponent" value="3">
+            <button onclick="calculateExponential()">Calculate</button>
+            <div class="result" id="expResult"></div>
+        </div>
+        
+        <!-- 2. Limit Decimal Digits -->
+        <div class="operation">
+            <h3>2. Limit Decimal Digits</h3>
+            <p>Round number to fixed decimal places</p>
+            <input type="number" id="decimalNumber" placeholder="Enter number" value="3.14159265359" step="any">
+            <input type="number" id="decimalPlaces" placeholder="Decimal places" value="2" min="0" max="20">
+            <button onclick="limitDecimals()">Limit Decimals</button>
+            <div class="result" id="decimalResult"></div>
+        </div>
+        
+        <!-- 3. Convert Number to String -->
+        <div class="operation">
+            <h3>3. Convert Number to String</h3>
+            <p>Convert a number to string and show its type</p>
+            <input type="number" id="numberToString" placeholder="Enter number" value="123.45" step="any">
+            <button onclick="convertToString()">Convert to String</button>
+            <div class="result" id="stringResult"></div>
+        </div>
+        
+        <!-- 4. Negative Infinity -->
+        <div class="operation">
+            <h3>4. Negative Infinity</h3>
+            <p>Demonstrate negative infinity using Number object</p>
+            <button onclick="showNegativeInfinity()">Show Negative Infinity</button>
+            <div class="result" id="infinityResult"></div>
+        </div>
+        
+        <!-- 5. All Operations at Once -->
+        <div class="operation">
+            <h3>5. Run All Operations</h3>
+            <button onclick="runAllOperations()">Run All</button>
+            <div class="result" id="allResults"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Exponential Value
+        function calculateExponential() {
+            const base = parseFloat(document.getElementById('base').value);
+            const exponent = parseFloat(document.getElementById('exponent').value);
+            const result = Math.pow(base, exponent);
+            document.getElementById('expResult').innerHTML = 
+                `${base}<sup>${exponent}</sup> = ${result}`;
+        }
+        
+        // 2. Limit Decimal Digits
+        function limitDecimals() {
+            const number = parseFloat(document.getElementById('decimalNumber').value);
+            const decimalPlaces = parseInt(document.getElementById('decimalPlaces').value);
+            const result = number.toFixed(decimalPlaces);
+            document.getElementById('decimalResult').innerHTML = 
+                `${number} with ${decimalPlaces} decimal places = ${result}`;
+        }
+        
+        // 3. Convert Number to String
+        function convertToString() {
+            const number = parseFloat(document.getElementById('numberToString').value);
+            const stringValue = number.toString();
+            const typeBefore = typeof number;
+            const typeAfter = typeof stringValue;
+            document.getElementById('stringResult').innerHTML = 
+                `Number: ${number}<br>Type: ${typeBefore}<br>String: "${stringValue}"<br>Type after: ${typeAfter}`;
+        }
+        
+        // 4. Negative Infinity using Number object
+        function showNegativeInfinity() {
+            // Different ways to get negative infinity
+            const negInf1 = Number.NEGATIVE_INFINITY;
+            const negInf2 = -Infinity;
+            const negInf3 = -1 / 0;
+            const negInf4 = Math.log(0);
+            
+            document.getElementById('infinityResult').innerHTML = 
+                `Number.NEGATIVE_INFINITY = ${negInf1}<br>` +
+                `-Infinity = ${negInf2}<br>` +
+                `-1 / 0 = ${negInf3}<br>` +
+                `Math.log(0) = ${negInf4}<br>` +
+                `Type: ${typeof negInf1}`;
+        }
+        
+        // 5. Run all operations
+        function runAllOperations() {
+            calculateExponential();
+            limitDecimals();
+            convertToString();
+            showNegativeInfinity();
+            
+            // Show summary
+            const base = parseFloat(document.getElementById('base').value);
+            const exponent = parseFloat(document.getElementById('exponent').value);
+            const number = parseFloat(document.getElementById('decimalNumber').value);
+            const decimalPlaces = parseInt(document.getElementById('decimalPlaces').value);
+            const strNumber = parseFloat(document.getElementById('numberToString').value);
+            
+            document.getElementById('allResults').innerHTML = 
+                `<strong>Summary of All Operations:</strong><br>` +
+                `1. ${base}^${exponent} = ${Math.pow(base, exponent)}<br>` +
+                `2. ${number} → ${number.toFixed(decimalPlaces)}<br>` +
+                `3. ${strNumber} → "${strNumber.toString()}"<br>` +
+                `4. Negative Infinity: ${Number.NEGATIVE_INFINITY}`;
+        }
+        
+        // Initialize with example values
+        window.onload = function() {
+            calculateExponential();
+            limitDecimals();
+            convertToString();
+        };
+    </script>
+</body>
+</html>

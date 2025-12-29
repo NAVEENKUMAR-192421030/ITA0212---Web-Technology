@@ -1,0 +1,694 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Library Fine Calculator</title>
+    <style type="text/css">
+        /* CSS styles for the fine calculator */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f7ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: linear-gradient(to bottom right, #e6f2ff, #f9f9f9);
+        }
+        
+        #container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #2c5e77;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-style: italic;
+            color: #e0d6c2;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .calculator-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .info-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #2c5e77;
+            border-bottom: 2px solid #e0d6c2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            color: #8b4513;
+            margin: 15px 0 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c5e77;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            border-color: #2c5e77;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 94, 119, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #calculate-btn {
+            background-color: #2c5e77;
+            color: white;
+        }
+        
+        #calculate-btn:hover {
+            background-color: #234a5e;
+            transform: translateY(-2px);
+        }
+        
+        #reset-btn {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        #reset-btn:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-left: 5px solid #2c5e77;
+            display: none;
+        }
+        
+        .result-container.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .result-header {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #2c5e77;
+            margin-bottom: 10px;
+        }
+        
+        .result-details {
+            margin: 15px 0;
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            color: #b22222;
+            font-size: 1.1em;
+        }
+        
+        .result-label {
+            font-weight: bold;
+        }
+        
+        .result-value {
+            text-align: right;
+        }
+        
+        .fine-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        .fine-table th {
+            background-color: #2c5e77;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+        }
+        
+        .fine-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0d6c2;
+        }
+        
+        .fine-table tr:nth-child(even) {
+            background-color: #f9f7f3;
+        }
+        
+        .note {
+            background-color: #fffacd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-style: italic;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .example {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border: 1px dashed #2c5e77;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 0.9em;
+            background-color: #f9f9f9;
+        }
+        
+        @media (max-width: 768px) {
+            .calculator-section {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>Library Fine Calculator</h1>
+            <p class="subtitle">Calculate overdue fines based on days delayed</p>
+        </header>
+        
+        <div class="content">
+            <div class="calculator-section">
+                <h2>Fine Calculator</h2>
+                
+                <div class="input-group">
+                    <label for="item-type">Item Type:</label>
+                    <select id="item-type">
+                        <option value="book">Book (General)</option>
+                        <option value="reference">Reference Book</option>
+                        <option value="audiobook">Audiobook / CD</option>
+                        <option value="dvd">DVD / Blu-ray</option>
+                        <option value="journal">Academic Journal</option>
+                        <option value="equipment">Library Equipment</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="days-delayed">Days Delayed:</label>
+                    <input type="number" id="days-delayed" min="0" max="365" value="0" />
+                    <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Enter the number of days the item is overdue</p>
+                </div>
+                
+                <div class="input-group">
+                    <label for="member-type">Member Type:</label>
+                    <select id="member-type">
+                        <option value="regular">Regular Member</option>
+                        <option value="student">Student</option>
+                        <option value="senior">Senior Citizen (65+)</option>
+                        <option value="child">Child (Under 12)</option>
+                    </select>
+                </div>
+                
+                <div class="button-group">
+                    <button id="calculate-btn">Calculate Fine</button>
+                    <button id="reset-btn">Reset Form</button>
+                </div>
+                
+                <div id="result" class="result-container">
+                    <div class="result-header">Fine Calculation Result</div>
+                    <div class="result-details">
+                        <div class="result-row">
+                            <span class="result-label">Item Type:</span>
+                            <span class="result-value" id="result-item-type">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Days Delayed:</span>
+                            <span class="result-value" id="result-days">0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Daily Fine Rate:</span>
+                            <span class="result-value" id="result-rate">$0.00</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Member Discount:</span>
+                            <span class="result-value" id="result-discount">0%</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Total Fine Amount:</span>
+                            <span class="result-value" id="result-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>Library Fine Policy</h2>
+                
+                <h3>Fine Rates per Day</h3>
+                <table class="fine-table">
+                    <tr>
+                        <th>Item Type</th>
+                        <th>Daily Fine Rate</th>
+                        <th>Maximum Fine</th>
+                    </tr>
+                    <tr>
+                        <td>Book (General)</td>
+                        <td>$0.25</td>
+                        <td>$10.00</td>
+                    </tr>
+                    <tr>
+                        <td>Reference Book</td>
+                        <td>$1.00</td>
+                        <td>$25.00</td>
+                    </tr>
+                    <tr>
+                        <td>Audiobook / CD</td>
+                        <td>$0.50</td>
+                        <td>$15.00</td>
+                    </tr>
+                    <tr>
+                        <td>DVD / Blu-ray</td>
+                        <td>$1.50</td>
+                        <td>$30.00</td>
+                    </tr>
+                    <tr>
+                        <td>Academic Journal</td>
+                        <td>$2.00</td>
+                        <td>$50.00</td>
+                    </tr>
+                    <tr>
+                        <td>Library Equipment</td>
+                        <td>$5.00</td>
+                        <td>$100.00</td>
+                    </tr>
+                </table>
+                
+                <h3>Member Discounts</h3>
+                <ul>
+                    <li><strong>Regular Member:</strong> No discount</li>
+                    <li><strong>Student:</strong> 25% discount on fines</li>
+                    <li><strong>Senior Citizen (65+):</strong> 50% discount on fines</li>
+                    <li><strong>Child (Under 12):</strong> First offense waived, then 50% discount</li>
+                </ul>
+                
+                <div class="note">
+                    <p><strong>Note:</strong> Fines are calculated from the day after the due date. Items overdue by more than 30 days will be considered lost, and replacement fees will apply in addition to accumulated fines.</p>
+                </div>
+                
+                <div class="example">
+                    <h3>Example Calculation</h3>
+                    <p>A regular member returns a general book 10 days late:</p>
+                    <ul>
+                        <li>Daily rate: $0.25</li>
+                        <li>Days delayed: 10</li>
+                        <li>Base fine: 10 × $0.25 = $2.50</li>
+                        <li>Member discount: 0%</li>
+                        <li><strong>Total fine: $2.50</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>City Central Library System &copy; 2023 | This fine calculator is for estimation purposes only.</p>
+            <p>Valid XHTML 1.0 Strict | JavaScript Fine Calculation Program</p>
+        </footer>
+    </div>
+
+    <script type="text/javascript">
+        // JavaScript program to calculate fine amount based on days delayed
+        
+        // Fine rates configuration object
+        const fineRates = {
+            "book": { dailyRate: 0.25, maxFine: 10.00 },
+            "reference": { dailyRate: 1.00, maxFine: 25.00 },
+            "audiobook": { dailyRate: 0.50, maxFine: 15.00 },
+            "dvd": { dailyRate: 1.50, maxFine: 30.00 },
+            "journal": { dailyRate: 2.00, maxFine: 50.00 },
+            "equipment": { dailyRate: 5.00, maxFine: 100.00 }
+        };
+        
+        // Member discount rates
+        const memberDiscounts = {
+            "regular": 0.00,   // 0% discount
+            "student": 0.25,   // 25% discount
+            "senior": 0.50,    // 50% discount
+            "child": 0.50      // 50% discount (first offense waived in practice)
+        };
+        
+        // DOM elements
+        const itemTypeSelect = document.getElementById('item-type');
+        const daysDelayedInput = document.getElementById('days-delayed');
+        const memberTypeSelect = document.getElementById('member-type');
+        const calculateBtn = document.getElementById('calculate-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const resultContainer = document.getElementById('result');
+        
+        // Result display elements
+        const resultItemType = document.getElementById('result-item-type');
+        const resultDays = document.getElementById('result-days');
+        const resultRate = document.getElementById('result-rate');
+        const resultDiscount = document.getElementById('result-discount');
+        const resultTotal = document.getElementById('result-total');
+        
+        // Function to get the daily fine rate for an item type
+        function getDailyFineRate(itemType) {
+            if (fineRates[itemType]) {
+                return fineRates[itemType].dailyRate;
+            }
+            // Default rate if item type not found
+            return 0.25;
+        }
+        
+        // Function to get the maximum fine for an item type
+        function getMaxFine(itemType) {
+            if (fineRates[itemType]) {
+                return fineRates[itemType].maxFine;
+            }
+            // Default max fine if item type not found
+            return 10.00;
+        }
+        
+        // Function to get the discount percentage for a member type
+        function getMemberDiscount(memberType) {
+            if (memberDiscounts[memberType] !== undefined) {
+                return memberDiscounts[memberType];
+            }
+            // Default discount if member type not found
+            return 0.00;
+        }
+        
+        // Main function to calculate the fine amount
+        function calculateFine(itemType, daysDelayed, memberType) {
+            // Validate inputs
+            if (daysDelayed < 0) {
+                return { error: "Days delayed cannot be negative." };
+            }
+            
+            if (daysDelayed === 0) {
+                return { 
+                    baseFine: 0.00,
+                    discountAmount: 0.00,
+                    totalFine: 0.00,
+                    message: "No fine. Item returned on time!"
+                };
+            }
+            
+            // Get the daily rate and maximum fine for the item type
+            const dailyRate = getDailyFineRate(itemType);
+            const maxFine = getMaxFine(itemType);
+            
+            // Calculate base fine (days delayed × daily rate)
+            let baseFine = daysDelayed * dailyRate;
+            
+            // Apply maximum fine limit
+            if (baseFine > maxFine) {
+                baseFine = maxFine;
+            }
+            
+            // Get discount for member type
+            const discountRate = getMemberDiscount(memberType);
+            const discountAmount = baseFine * discountRate;
+            
+            // Calculate final fine after discount
+            let totalFine = baseFine - discountAmount;
+            
+            // For child members, first offense is waived
+            if (memberType === 'child' && daysDelayed <= 7) {
+                totalFine = 0.00;
+                return {
+                    baseFine: baseFine,
+                    discountAmount: baseFine, // Full waiver
+                    totalFine: totalFine,
+                    message: "First offense waived for child members (7 days or less)."
+                };
+            }
+            
+            return {
+                dailyRate: dailyRate,
+                baseFine: baseFine,
+                discountRate: discountRate,
+                discountAmount: discountAmount,
+                totalFine: totalFine,
+                maxFine: maxFine,
+                message: daysDelayed > 30 ? 
+                    "Warning: Item overdue by more than 30 days. Replacement fees may apply." : 
+                    "Fine calculated successfully."
+            };
+        }
+        
+        // Function to format currency
+        function formatCurrency(amount) {
+            return '$' + amount.toFixed(2);
+        }
+        
+        // Function to format percentage
+        function formatPercentage(decimal) {
+            return (decimal * 100).toFixed(0) + '%';
+        }
+        
+        // Function to get display name for item type
+        function getItemTypeDisplay(itemType) {
+            const displayNames = {
+                "book": "Book (General)",
+                "reference": "Reference Book",
+                "audiobook": "Audiobook / CD",
+                "dvd": "DVD / Blu-ray",
+                "journal": "Academic Journal",
+                "equipment": "Library Equipment"
+            };
+            
+            return displayNames[itemType] || itemType;
+        }
+        
+        // Function to get display name for member type
+        function getMemberTypeDisplay(memberType) {
+            const displayNames = {
+                "regular": "Regular Member",
+                "student": "Student",
+                "senior": "Senior Citizen",
+                "child": "Child (Under 12)"
+            };
+            
+            return displayNames[memberType] || memberType;
+        }
+        
+        // Function to display calculation results
+        function displayResults(itemType, daysDelayed, memberType, calculationResult) {
+            // Show the result container
+            resultContainer.classList.add('show');
+            
+            // Update result display with user inputs
+            resultItemType.textContent = getItemTypeDisplay(itemType);
+            resultDays.textContent = daysDelayed;
+            resultRate.textContent = formatCurrency(calculationResult.dailyRate || getDailyFineRate(itemType));
+            resultDiscount.textContent = formatPercentage(calculationResult.discountRate || getMemberDiscount(memberType));
+            
+            // Update total fine
+            if (calculationResult.error) {
+                resultTotal.textContent = calculationResult.error;
+                resultTotal.style.color = "#b22222";
+            } else {
+                resultTotal.textContent = formatCurrency(calculationResult.totalFine);
+                resultTotal.style.color = "#b22222";
+                
+                // Show additional message if available
+                if (calculationResult.message && calculationResult.message !== "Fine calculated successfully.") {
+                    // Create message element if it doesn't exist
+                    let messageElement = document.getElementById('result-message');
+                    if (!messageElement) {
+                        messageElement = document.createElement('div');
+                        messageElement.id = 'result-message';
+                        messageElement.style.marginTop = '10px';
+                        messageElement.style.padding = '10px';
+                        messageElement.style.borderRadius = '5px';
+                        messageElement.style.fontSize = '0.9em';
+                        resultContainer.appendChild(messageElement);
+                    }
+                    
+                    // Set message content and styling
+                    messageElement.textContent = calculationResult.message;
+                    if (calculationResult.totalFine === 0) {
+                        messageElement.style.backgroundColor = '#e6ffe6';
+                        messageElement.style.color = '#2e8b57';
+                        messageElement.style.borderLeft = '4px solid #2e8b57';
+                    } else if (daysDelayed > 30) {
+                        messageElement.style.backgroundColor = '#ffe6e6';
+                        messageElement.style.color = '#b22222';
+                        messageElement.style.borderLeft = '4px solid #b22222';
+                    } else {
+                        messageElement.style.backgroundColor = '#fffacd';
+                        messageElement.style.color = '#8b4513';
+                        messageElement.style.borderLeft = '4px solid #ffd700';
+                    }
+                }
+            }
+        }
+        
+        // Function to reset the form
+        function resetForm() {
+            itemTypeSelect.value = 'book';
+            daysDelayedInput.value = '0';
+            memberTypeSelect.value = 'regular';
+            resultContainer.classList.remove('show');
+            
+            // Remove any message element
+            const messageElement = document.getElementById('result-message');
+            if (messageElement) {
+                messageElement.remove();
+            }
+        }
+        
+        // Function to validate input
+        function validateInput() {
+            const daysDelayed = parseInt(daysDelayedInput.value);
+            
+            if (isNaN(daysDelayed)) {
+                alert("Please enter a valid number for days delayed.");
+                daysDelayedInput.focus();
+                return false;
+            }
+            
+            if (daysDelayed < 0) {
+                alert("Days delayed cannot be negative.");
+                daysDelayedInput.focus();
+                return false;
+            }
+            
+            if (daysDelayed > 365) {
+                alert("Days delayed cannot exceed 365. Please contact the library directly for extreme cases.");
+                daysDelayedInput.focus();
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // Function to handle calculation when button is clicked
+        function handleCalculate() {
+            if (!validateInput()) {
+                return;
+            }
+            
+            // Get values from form
+            const itemType = itemTypeSelect.value;
+            const daysDelayed = parseInt(daysDelayedInput.value);
+            const memberType = memberTypeSelect.value;
+            
+            // Calculate fine
+            const calculationResult = calculateFine(itemType, daysDelayed, memberType);
+            
+            // Display results
+            displayResults(itemType, daysDelayed, memberType, calculationResult);
+        }
+        
+        // Event listeners
+        calculateBtn.addEventListener('click', handleCalculate);
+        
+        resetBtn.addEventListener('click', resetForm);
+        
+        // Allow pressing Enter in the days delayed field to calculate
+        daysDelayedInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                handleCalculate();
+            }
+        });
+        
+        // Initialize with an example calculation
+        window.onload = function() {
+            // Set example values
+            itemTypeSelect.value = 'book';
+            daysDelayedInput.value = '10';
+            memberTypeSelect.value = 'regular';
+            
+            // Calculate and display example
+            setTimeout(function() {
+                handleCalculate();
+            }, 500);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Library Event Handling System</title>
+    <style type="text/css">
+        /* CSS styles for event handling demo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f8fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        #container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background-color: #2c5e77;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-style: italic;
+            color: #e0d6c2;
+            font-size: 1.2em;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .event-section {
+            flex: 1;
+            min-width: 350px;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        h2 {
+            color: #2c5e77;
+            border-bottom: 2px solid #e0d6c2;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #8b4513;
+            margin: 20px 0 15px;
+            font-size: 1.3em;
+        }
+        
+        .event-demo {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 140px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .primary-btn {
+            background-color: #2c5e77;
+            color: white;
+        }
+        
+        .primary-btn:hover {
+            background-color: #234a5e;
+        }
+        
+        .success-btn {
+            background-color: #2e8b57;
+            color: white;
+        }
+        
+        .success-btn:hover {
+            background-color: #267349;
+        }
+        
+        .warning-btn {
+            background-color: #daa520;
+            color: white;
+        }
+        
+        .warning-btn:hover {
+            background-color: #c4941c;
+        }
+        
+        .danger-btn {
+            background-color: #b22222;
+            color: white;
+        }
+        
+        .danger-btn:hover {
+            background-color: #9a1c1c;
+        }
+        
+        .info-btn {
+            background-color: #4682b4;
+            color: white;
+        }
+        
+        .info-btn:hover {
+            background-color: #3a6d99;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c5e77;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #2c5e77;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 94, 119, 0.2);
+        }
+        
+        .message-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            min-height: 200px;
+        }
+        
+        .message-box {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #2c5e77;
+            animation: fadeIn 0.5s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .info-message {
+            background-color: #e6f2ff;
+            border-left-color: #4682b4;
+        }
+        
+        .success-message {
+            background-color: #e6ffe6;
+            border-left-color: #2e8b57;
+        }
+        
+        .warning-message {
+            background-color: #fffacd;
+            border-left-color: #daa520;
+        }
+        
+        .error-message {
+            background-color: #ffe6e6;
+            border-left-color: #b22222;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #666;
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 0;
+            min-width: auto;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+            transform: scale(1.1);
+        }
+        
+        .counter-display {
+            font-size: 2em;
+            font-weight: bold;
+            text-align: center;
+            color: #2c5e77;
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            border: 2px dashed #2c5e77;
+        }
+        
+        .event-log {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .log-entry {
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timestamp {
+            color: #666;
+            font-size: 0.85em;
+        }
+        
+        .event-type {
+            font-weight: bold;
+            color: #2c5e77;
+        }
+        
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 0.9em;
+            background-color: #f9f9f9;
+        }
+        
+        @media (max-width: 768px) {
+            .event-section {
+                min-width: 100%;
+            }
+            
+            .button-group {
+                justify-content: center;
+            }
+            
+            button {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>Library Event Handling System</h1>
+            <p class="subtitle">JavaScript Event Handling with Interactive Messages</p>
+        </header>
+        
+        <div class="main-content">
+            <!-- Section 1: Basic Button Events -->
+            <section class="event-section">
+                <h2>Basic Button Click Events</h2>
+                
+                <div class="event-demo">
+                    <h3>Simple Click Events</h3>
+                    <p>Click buttons to see different types of messages displayed.</p>
+                    
+                    <div class="button-group">
+                        <button id="info-btn" class="info-btn">Show Info</button>
+                        <button id="success-btn" class="success-btn">Show Success</button>
+                        <button id="warning-btn" class="warning-btn">Show Warning</button>
+                        <button id="error-btn" class="danger-btn">Show Error</button>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="clear-btn" class="primary-btn">Clear Messages</button>
+                        <button id="random-btn" class="warning-btn">Random Message</button>
+                    </div>
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Click Counter</h3>
+                    <p>This button tracks how many times it has been clicked:</p>
+                    
+                    <div class="counter-display">
+                        Clicks: <span id="click-counter">0</span>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="count-btn" class="primary-btn">Click to Count</button>
+                        <button id="reset-counter" class="danger-btn">Reset Counter</button>
+                    </div>
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Double Click Event</h3>
+                    <p>Try double-clicking this button:</p>
+                    
+                    <div class="button-group">
+                        <button id="double-click-btn" class="success-btn">Double Click Me</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 2: Form Events -->
+            <section class="event-section">
+                <h2>Form & Input Events</h2>
+                
+                <div class="event-demo">
+                    <h3>Book Search Form</h3>
+                    <p>Try these form interactions:</p>
+                    
+                    <div class="form-group">
+                        <label for="search-input">Search Books:</label>
+                        <input type="text" id="search-input" placeholder="Enter book title, author, or ISBN" />
+                        <p id="search-feedback" style="margin-top: 5px; font-size: 0.9em; color: #666;"></p>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="search-btn" class="primary-btn">Search Library</button>
+                        <button id="clear-search" class="danger-btn">Clear Search</button>
+                    </div>
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Book Checkout Form</h3>
+                    
+                    <div class="form-group">
+                        <label for="member-id">Member ID:</label>
+                        <input type="text" id="member-id" placeholder="Enter your member ID" />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="book-select">Select Book:</label>
+                        <select id="book-select">
+                            <option value="">-- Choose a book --</option>
+                            <option value="book1">The Silent Patient by Alex Michaelides</option>
+                            <option value="book2">Project Hail Mary by Andy Weir</option>
+                            <option value="book3">Educated: A Memoir by Tara Westover</option>
+                            <option value="book4">The Midnight Library by Matt Haig</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="checkout-btn" class="success-btn">Checkout Book</button>
+                        <button id="validate-btn" class="info-btn">Validate Form</button>
+                    </div>
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Mouse Events</h3>
+                    <p>Hover over and click the button below:</p>
+                    
+                    <div class="button-group">
+                        <button id="hover-btn" class="warning-btn">Hover Over Me</button>
+                    </div>
+                    
+                    <p id="mouse-event-display" style="margin-top: 10px; min-height: 40px; padding: 10px; background-color: #f0f7ff; border-radius: 5px;"></p>
+                </div>
+            </section>
+            
+            <!-- Section 3: Message Display Area -->
+            <section class="event-section">
+                <h2>Message Display Area</h2>
+                
+                <div class="message-container" id="message-container">
+                    <p id="default-message">Messages will appear here when you interact with buttons and forms.</p>
+                    <!-- Messages will be dynamically added here -->
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Event Log</h3>
+                    <p>All events are logged below:</p>
+                    
+                    <div class="event-log" id="event-log">
+                        <div class="log-entry">
+                            <span class="timestamp" id="current-time">--:--:--</span> | 
+                            <span class="event-type">System</span>: Event log initialized
+                        </div>
+                    </div>
+                    
+                    <div class="button-group" style="margin-top: 15px;">
+                        <button id="clear-log" class="danger-btn">Clear Event Log</button>
+                        <button id="export-log" class="info-btn">Export Log</button>
+                    </div>
+                </div>
+                
+                <div class="event-demo">
+                    <h3>Message Controls</h3>
+                    <p>Control how messages are displayed:</p>
+                    
+                    <div class="form-group">
+                        <label for="message-type">Message Type:</label>
+                        <select id="message-type">
+                            <option value="info">Info Message</option>
+                            <option value="success">Success Message</option>
+                            <option value="warning">Warning Message</option>
+                            <option value="error">Error Message</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="custom-message">Custom Message:</label>
+                        <textarea id="custom-message" rows="3" placeholder="Enter your custom message here"></textarea>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button id="custom-display" class="primary-btn">Display Custom Message</button>
+                        <button id="auto-messages" class="success-btn">Start Auto Messages</button>
+                        <button id="stop-auto" class="danger-btn">Stop Auto Messages</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Library Event Handling System &copy; 2023 | JavaScript Event Handling Demo</p>
+            <p>Valid XHTML 1.0 Strict | All events are handled with vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <script type="text/javascript">
+        // JavaScript Event Handling Program
+        
+        // Global variables
+        let clickCount = 0;
+        let autoMessageInterval = null;
+        let messageIdCounter = 0;
+        
+        // DOM Elements
+        const messageContainer = document.getElementById('message-container');
+        const defaultMessage = document.getElementById('default-message');
+        const eventLog = document.getElementById('event-log');
+        const clickCounterDisplay = document.getElementById('click-counter');
+        const currentTimeDisplay = document.getElementById('current-time');
+        const searchFeedback = document.getElementById('search-feedback');
+        const mouseEventDisplay = document.getElementById('mouse-event-display');
+        
+        // Update current time function
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            currentTimeDisplay.textContent = timeString;
+        }
+        
+        // Update time every second
+        setInterval(updateCurrentTime, 1000);
+        updateCurrentTime(); // Initial call
+        
+        // Function to log events
+        function logEvent(eventType, description) {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            
+            const logEntry = document.createElement('div');
+            logEntry.className = 'log-entry';
+            logEntry.innerHTML = `
+                <span class="timestamp">${timeString}</span> | 
+                <span class="event-type">${eventType}</span>: ${description}
+            `;
+            
+            eventLog.appendChild(logEntry);
+            // Scroll to bottom of log
+            eventLog.scrollTop = eventLog.scrollHeight;
+            
+            // Limit log entries to 50
+            const logEntries = eventLog.getElementsByClassName('log-entry');
+            if (logEntries.length > 50) {
+                eventLog.removeChild(logEntries[0]);
+            }
+        }
+        
+        // Function to display a message
+        function displayMessage(message, type = 'info') {
+            // Remove default message if it exists
+            if (defaultMessage && defaultMessage.parentNode) {
+                defaultMessage.style.display = 'none';
+            }
+            
+            // Create unique ID for message
+            messageIdCounter++;
+            const messageId = `msg-${messageIdCounter}`;
+            
+            // Create message element
+            const messageBox = document.createElement('div');
+            messageBox.id = messageId;
+            messageBox.className = `message-box ${type}-message`;
+            
+            // Set message content
+            const timestamp = new Date().toLocaleTimeString();
+            messageBox.innerHTML = `
+                <div>
+                    <strong>${type.toUpperCase()}</strong> [${timestamp}]: ${message}
+                </div>
+                <button class="close-btn" onclick="removeMessage('${messageId}')">&times;</button>
+            `;
+            
+            // Add to container
+            messageContainer.appendChild(messageBox);
+            
+            // Log the event
+            logEvent('Message', `${type} message displayed: "${message.substring(0, 50)}${message.length > 50 ? '...' : ''}"`);
+            
+            return messageId;
+        }
+        
+        // Function to remove a message
+        function removeMessage(messageId) {
+            const messageElement = document.getElementById(messageId);
+            if (messageElement) {
+                messageElement.style.opacity = '0';
+                messageElement.style.transform = 'translateX(20px)';
+                messageElement.style.transition = 'all 0.3s';
+                
+                setTimeout(() => {
+                    if (messageElement.parentNode) {
+                        messageElement.parentNode.removeChild(messageElement);
+                        logEvent('Message', 'Message removed');
+                    }
+                }, 300);
+            }
+        }
+        
+        // Function to clear all messages
+        function clearMessages() {
+            const messages = messageContainer.querySelectorAll('.message-box');
+            messages.forEach(message => {
+                message.style.opacity = '0';
+                message.style.transform = 'translateX(20px)';
+                
+                setTimeout(() => {
+                    if (message.parentNode) {
+                        message.parentNode.removeChild(message);
+                    }
+                }, 300);
+            });
+            
+            // Show default message if no messages left
+            setTimeout(() => {
+                const remainingMessages = messageContainer.querySelectorAll('.message-box');
+                if (remainingMessages.length === 0 && defaultMessage) {
+                    defaultMessage.style.display = 'block';
+                }
+            }, 350);
+            
+            logEvent('System', 'All messages cleared');
+        }
+        
+        // Function to generate random message
+        function getRandomMessage() {
+            const messages = [
+                "Book successfully checked out!",
+                "Due date reminder: Your book is due in 3 days.",
+                "New arrivals available in the Mystery section.",
+                "Library will be closed on Monday for maintenance.",
+                "Your library card expires next month. Please renew.",
+                "Wi-Fi password has been updated. Ask at the front desk.",
+                "Storytime for children starts at 10 AM every Saturday.",
+                "Digital resources are now accessible from home.",
+                "Interlibrary loan service is temporarily unavailable.",
+                "Thank you for returning your books on time!"
+            ];
+            
+            const types = ['info', 'success', 'warning', 'error'];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            return { message: randomMessage, type: randomType };
+        }
+        
+        // Function to validate checkout form
+        function validateCheckoutForm() {
+            const memberId = document.getElementById('member-id').value.trim();
+            const bookSelect = document.getElementById('book-select').value;
+            
+            if (!memberId) {
+                displayMessage("Please enter your Member ID.", "error");
+                return false;
+            }
+            
+            if (!bookSelect) {
+                displayMessage("Please select a book to checkout.", "error");
+                return false;
+            }
+            
+            displayMessage("Form validation successful!", "success");
+            return true;
+        }
+        
+        // Function to simulate book checkout
+        function checkoutBook() {
+            if (!validateCheckoutForm()) {
+                return;
+            }
+            
+            const memberId = document.getElementById('member-id').value.trim();
+            const bookSelect = document.getElementById('book-select');
+            const selectedBook = bookSelect.options[bookSelect.selectedIndex].text;
+            
+            // Simulate API call delay
+            displayMessage("Processing your checkout request...", "info");
+            
+            setTimeout(() => {
+                displayMessage(`Book "${selectedBook}" has been checked out to member ${memberId}. Due date: ${getDueDate(14)}`, "success");
+                logEvent('Checkout', `Book checked out: ${selectedBook}`);
+                
+                // Reset form
+                document.getElementById('member-id').value = '';
+                bookSelect.value = '';
+            }, 1500);
+        }
+        
+        // Function to calculate due date
+        function getDueDate(daysFromNow) {
+            const dueDate = new Date();
+            dueDate.setDate(dueDate.getDate() + daysFromNow);
+            return dueDate.toLocaleDateString();
+        }
+        
+        // Function to start auto messages
+        function startAutoMessages() {
+            if (autoMessageInterval) {
+                clearInterval(autoMessageInterval);
+            }
+            
+            displayMessage("Auto messages started. New message every 5 seconds.", "info");
+            
+            autoMessageInterval = setInterval(() => {
+                const randomMsg = getRandomMessage();
+                displayMessage(randomMsg.message, randomMsg.type);
+            }, 5000);
+            
+            logEvent('System', 'Auto messages started');
+        }
+        
+        // Function to stop auto messages
+        function stopAutoMessages() {
+            if (autoMessageInterval) {
+                clearInterval(autoMessageInterval);
+                autoMessageInterval = null;
+                displayMessage("Auto messages stopped.", "warning");
+                logEvent('System', 'Auto messages stopped');
+            }
+        }
+        
+        // Function to export event log
+        function exportEventLog() {
+            const logEntries = eventLog.getElementsByClassName('log-entry');
+            let logText = "Library Event Log\n";
+            logText += "=================\n\n";
+            
+            for (let entry of logEntries) {
+                logText += entry.textContent + "\n";
+            }
+            
+            // Create download link
+            const blob = new Blob([logText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `library-event-log-${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            displayMessage("Event log exported successfully.", "success");
+            logEvent('System', 'Event log exported');
+        }
+        
+        // ========== EVENT LISTENERS ==========
+        
+        // 1. Basic button click events
+        document.getElementById('info-btn').addEventListener('click', function() {
+            displayMessage("This is an informational message about library services.", "info");
+        });
+        
+        document.getElementById('success-btn').addEventListener('click', function() {
+            displayMessage("Operation completed successfully! Your request has been processed.", "success");
+        });
+        
+        document.getElementById('warning-btn').addEventListener('click', function() {
+            displayMessage("Warning: Your borrowed items are due in 2 days. Please renew or return them.", "warning");
+        });
+        
+        document.getElementById('error-btn').addEventListener('click', function() {
+            displayMessage("Error: Could not process your request. Please try again or contact support.", "error");
+        });
+        
+        document.getElementById('clear-btn').addEventListener('click', clearMessages);
+        
+        document.getElementById('random-btn').addEventListener('click', function() {
+            const randomMsg = getRandomMessage();
+            displayMessage(randomMsg.message, randomMsg.type);
+        });
+        
+        // 2. Click counter
+        document.getElementById('count-btn').addEventListener('click', function() {
+            clickCount++;
+            clickCounterDisplay.textContent = clickCount;
+            displayMessage(`Button clicked ${clickCount} time${clickCount !== 1 ? 's' : ''}.`, "info");
+            logEvent('Counter', `Button click count: ${clickCount}`);
+        });
+        
+        document.getElementById('reset-counter').addEventListener('click', function() {
+            clickCount = 0;
+            clickCounterDisplay.textContent = '0';
+            displayMessage("Click counter has been reset to 0.", "warning");
+            logEvent('Counter', 'Click counter reset');
+        });
+        
+        // 3. Double click event
+        document.getElementById('double-click-btn').addEventListener('dblclick', function() {
+            displayMessage("Double click detected! You've unlocked a special library feature.", "success");
+            logEvent('Interaction', 'Double click detected');
+        });
+        
+        // 4. Search input events
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            if (query.length > 0) {
+                searchFeedback.textContent = `Searching for: "${query}" (${query.length} characters)`;
+                searchFeedback.style.color = "#4682b4";
+            } else {
+                searchFeedback.textContent = "Enter a search term above";
+                searchFeedback.style.color = "#666";
+            }
+        });
+        
+        searchInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                const query = this.value.trim();
+                if (query.length > 0) {
+                    displayMessage(`Searching library for: "${query}"`, "info");
+                    logEvent('Search', `Search query: ${query}`);
+                }
+            }
+        });
+        
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const query = searchInput.value.trim();
+            if (query.length > 0) {
+                displayMessage(`Searching library catalog for: "${query}"...`, "info");
+                
+                // Simulate search delay
+                setTimeout(() => {
+                    const results = Math.floor(Math.random() * 15) + 1;
+                    displayMessage(`Found ${results} result${results !== 1 ? 's' : ''} for "${query}"`, "success");
+                }, 1000);
+                
+                logEvent('Search', `Search executed: ${query}`);
+            } else {
+                displayMessage("Please enter a search term first.", "warning");
+            }
+        });
+        
+        document.getElementById('clear-search').addEventListener('click', function() {
+            searchInput.value = '';
+            searchFeedback.textContent = "Enter a search term above";
+            searchFeedback.style.color = "#666";
+            displayMessage("Search cleared.", "info");
+        });
+        
+        // 5. Checkout form events
+        document.getElementById('checkout-btn').addEventListener('click', checkoutBook);
+        
+        document.getElementById('validate-btn').addEventListener('click', function() {
+            if (validateCheckoutForm()) {
+                // If validation passes, show additional info
+                const memberId = document.getElementById('member-id').value.trim();
+                displayMessage(`Member ID ${memberId} is valid and ready for checkout.`, "success");
+            }
+        });
+        
+        // 6. Mouse events
+        const hoverBtn = document.getElementById('hover-btn');
+        hoverBtn.addEventListener('mouseover', function() {
+            mouseEventDisplay.textContent = "Mouse is hovering over the button";
+            mouseEventDisplay.style.backgroundColor = "#fffacd";
+        });
+        
+        hoverBtn.addEventListener('mouseout', function() {
+            mouseEventDisplay.textContent = "Mouse has left the button area";
+            mouseEventDisplay.style.backgroundColor = "#f0f7ff";
+        });
+        
+        hoverBtn.addEventListener('mousedown', function() {
+            mouseEventDisplay.textContent = "Mouse button is pressed down";
+            mouseEventDisplay.style.backgroundColor = "#ffe6e6";
+        });
+        
+        hoverBtn.addEventListener('mouseup', function() {
+            mouseEventDisplay.textContent = "Mouse button has been released";
+            mouseEventDisplay.style.backgroundColor = "#e6ffe6";
+            displayMessage("Button interaction detected via mouse events.", "info");
+        });
+        
+        // 7. Log controls
+        document.getElementById('clear-log').addEventListener('click', function() {
+            eventLog.innerHTML = `
+                <div class="log-entry">
+                    <span class="timestamp" id="current-time">${new Date().toLocaleTimeString()}</span> | 
+                    <span class="event-type">System</span>: Event log cleared
+                </div>
+            `;
+            displayMessage("Event log cleared.", "warning");
+            logEvent('System', 'Event log cleared');
+        });
+        
+        document.getElementById('export-log').addEventListener('click', exportEventLog);
+        
+        // 8. Custom message controls
+        document.getElementById('custom-display').addEventListener('click', function() {
+            const messageType = document.getElementById('message-type').value;
+            const customMessage = document.getElementById('custom-message').value.trim();
+            
+            if (customMessage.length > 0) {
+                displayMessage(customMessage, messageType);
+                document.getElementById('custom-message').value = '';
+            } else {
+                displayMessage("Please enter a custom message first.", "warning");
+            }
+        });
+        
+        document.getElementById('auto-messages').addEventListener('click', startAutoMessages);
+        
+        document.getElementById('stop-auto').addEventListener('click', stopAutoMessages);
+        
+        // 9. Initialize with a welcome message
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                displayMessage("Welcome to the Library Event Handling System! Try clicking buttons to see events in action.", "info");
+                logEvent('System', 'Page loaded and initialized');
+            }, 500);
+        });
+        
+        // 10. Prevent form submission for demo purposes
+        document.addEventListener('submit', function(event) {
+            event.preventDefault();
+            displayMessage("Form submission intercepted for demo purposes.", "info");
+        });
+    </script>
+</body>
+</html>

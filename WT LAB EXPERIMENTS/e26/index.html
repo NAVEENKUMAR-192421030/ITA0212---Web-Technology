@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Images with CSS</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Internal CSS using style tag -->
+    <style>
+        /* Style for sections using internal CSS */
+        .section-internal {
+            padding: 60px 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            text-align: center;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Background image using internal CSS with URL */
+        .internal-bg-1 {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .internal-bg-2 {
+            background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Creates parallax effect */
+        }
+        
+        .content-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            backdrop-filter: blur(5px);
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+        }
+        
+        .code-example {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .method-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .method-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .method-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .method-card h3 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .demo-item {
+            height: 200px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            z-index: 1;
+        }
+        
+        .demo-item span {
+            position: relative;
+            z-index: 2;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with background from external CSS -->
+    <header class="header-bg">
+        <div class="header-content">
+            <h1>CSS Background Images</h1>
+            <p class="subtitle">Using URL() with Internal & External CSS</p>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="intro-section">
+            <h2>Different Methods to Add Background Images</h2>
+            <p>This page demonstrates various ways to add background images using the <code>background-image</code> property with the <code>url()</code> function.</p>
+            
+            <div class="method-container">
+                <div class="method-card">
+                    <h3>1. External CSS</h3>
+                    <p>Background image defined in a separate .css file using:</p>
+                    <div class="code-example">
+                        .header-bg {<br>
+                        &nbsp;&nbsp;background-image: url('https://url-to-image.jpg');<br>
+                        &nbsp;&nbsp;background-size: cover;<br>
+                        }
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <h3>2. Internal CSS (Style Tag)</h3>
+                    <p>Background image defined in the &lt;style&gt; tag within HTML:</p>
+                    <div class="code-example">
+                        &lt;style&gt;<br>
+                        &nbsp;&nbsp;.internal-bg {<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;background-image: url('image.jpg');<br>
+                        &nbsp;&nbsp;}<br>
+                        &lt;/style&gt;
+                    </div>
+                </div>
+                
+                <div class="method-card">
+                    <h3>3. Inline CSS</h3>
+                    <p>Background image defined directly in HTML element:</p>
+                    <div class="code-example">
+                        &lt;div style="background-image: url('image.jpg')"&gt;<br>
+                        &nbsp;&nbsp;Content here<br>
+                        &lt;/div&gt;
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 1: Background using internal CSS -->
+        <section class="section-internal internal-bg-1">
+            <div class="content-box">
+                <h2>Internal CSS Background</h2>
+                <p>This section uses a background image defined in the &lt;style&gt; tag within this HTML file.</p>
+                <p>The image is loaded from Unsplash using a URL in the <code>background-image</code> property.</p>
+                <div class="code-example">
+                    .internal-bg-1 {<br>
+                    &nbsp;&nbsp;background-image: url('https://images.unsplash.com/photo-url.jpg');<br>
+                    &nbsp;&nbsp;background-size: cover;<br>
+                    &nbsp;&nbsp;background-position: center;<br>
+                    }
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Another internal CSS background -->
+        <section class="section-internal internal-bg-2">
+            <div class="content-box">
+                <h2>Parallax Background Effect</h2>
+                <p>This section uses <code>background-attachment: fixed</code> to create a parallax scrolling effect.</p>
+                <p>The background image stays fixed while the content scrolls over it.</p>
+                <div class="code-example">
+                    .internal-bg-2 {<br>
+                    &nbsp;&nbsp;background-image: url('https://images.unsplash.com/photo-url.jpg');<br>
+                    &nbsp;&nbsp;background-attachment: fixed;<br>
+                    &nbsp;&nbsp;background-size: cover;<br>
+                    }
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section with background from external CSS -->
+        <section class="section-external">
+            <div class="content-box">
+                <h2>External CSS Background</h2>
+                <p>This section's background is defined in the external <code>style.css</code> file.</p>
+                <p>External CSS is the recommended approach for better maintainability and separation of concerns.</p>
+                <div class="code-example">
+                    /* In style.css file */<br>
+                    .section-external {<br>
+                    &nbsp;&nbsp;background-image: url('https://images.unsplash.com/photo-1518834103327-8ca0c85634f4');<br>
+                    &nbsp;&nbsp;background-size: cover;<br>
+                    &nbsp;&nbsp;background-position: center;<br>
+                    }
+                </div>
+            </div>
+        </section>
+        
+        <!-- Background Property Demonstrations -->
+        <section class="demo-section">
+            <h2>Background Property Variations</h2>
+            <p>Try these different background image properties:</p>
+            
+            <div class="demo-grid">
+                <!-- These use inline styles for demonstration -->
+                <div class="demo-item" style="background-image: url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=400&fit=crop'); background-size: cover;">
+                    <span>background-size: cover</span>
+                </div>
+                
+                <div class="demo-item" style="background-image: url('https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=600&h=400&fit=crop'); background-size: contain; background-color: #2c3e50;">
+                    <span>background-size: contain</span>
+                </div>
+                
+                <div class="demo-item" style="background-image: url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&h=400&fit=crop'); background-repeat: repeat; background-size: 200px;">
+                    <span>background-repeat: repeat</span>
+                </div>
+                
+                <div class="demo-item" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=400&fit=crop'); background-position: top right;">
+                    <span>background-position: top right</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Inline style demonstration -->
+        <section class="inline-demo">
+            <h2>Inline Style Background</h2>
+            <p>The box below uses an inline style attribute with background-image:</p>
+            
+            <div style="
+                background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=400&fit=crop');
+                background-size: cover;
+                background-position: center;
+                height: 300px;
+                border-radius: 15px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+                margin: 30px 0;
+                position: relative;
+                overflow: hidden;
+            ">
+                <div style="
+                    background: rgba(0,0,0,0.6);
+                    padding: 30px;
+                    border-radius: 10px;
+                    backdrop-filter: blur(5px);
+                    z-index: 2;
+                    position: relative;
+                ">
+                    <h3 style="margin-top: 0;">Inline Style Example</h3>
+                    <p>This background is applied directly using the style attribute:</p>
+                    <div style="
+                        background: #2c3e50;
+                        color: white;
+                        padding: 15px;
+                        border-radius: 5px;
+                        font-family: 'Courier New', monospace;
+                        margin-top: 15px;
+                        text-align: left;
+                    ">
+                        &lt;div style="background-image: url('image.jpg')"&gt;
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Comparison Section -->
+        <section class="comparison-section">
+            <h2>Method Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Syntax</th>
+                        <th>Best For</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>External CSS</strong></td>
+                        <td><code>.class {background-image: url();}</code></td>
+                        <td>Large projects, reusable styles</td>
+                        <td>Separation of concerns, caching, maintainability</td>
+                        <td>Extra HTTP request</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Internal CSS</strong></td>
+                        <td><code>&lt;style&gt;.class {background-image: url();}&lt;/style&gt;</code></td>
+                        <td>Single-page applications</td>
+                        <td>No extra files, faster for single pages</td>
+                        <td>No caching, mixes style with content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Inline Style</strong></td>
+                        <td><code>&lt;div style="background-image: url()"&gt;</code></td>
+                        <td>One-off styling, dynamic styles</td>
+                        <td>Highest specificity, easy dynamic changes</td>
+                        <td>Hard to maintain, no reusability</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    
+    <footer class="footer-bg">
+        <div class="footer-content">
+            <p>Background Images Demo &copy; 2023</p>
+            <p>All images from <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+            <p>CSS Methods: External | Internal | Inline</p>
+        </div>
+    </footer>
+</body>
+</html>

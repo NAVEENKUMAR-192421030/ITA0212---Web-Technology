@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Date & Time Display</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            color: #4a4a9c;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        h1 i {
+            color: #667eea;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .main-time-display {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .time-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            min-width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .time-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .time-card h2 {
+            color: #4a4a9c;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .time-display {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .date-display {
+            font-size: 1.8rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .timezone {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 10px;
+            background: #f0f4ff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-card h3 {
+            color: #4a4a9c;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f0f4ff;
+            padding-bottom: 10px;
+        }
+
+        .info-card p {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .info-card code {
+            background: #f0f4ff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+
+        .date-methods {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .date-methods h2 {
+            color: #4a4a9c;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .method-item {
+            background: #f8faff;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .method-item h4 {
+            color: #4a4a9c;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .method-value {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            background: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #e0e7ff;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .control-btn {
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .control-btn:active {
+            transform: translateY(1px);
+        }
+
+        .control-btn.secondary {
+            background: #4a4a9c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .timezone-selector {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .timezone-selector select {
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #333;
+            font-size: 1rem;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .digital-clock {
+            font-size: 4.5rem;
+            font-weight: bold;
+            color: #4a4a9c;
+            font-family: 'Courier New', monospace;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 10px 0;
+        }
+
+        .date-details {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .date-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .date-item .label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .date-item .value {
+            font-size: 1.5rem;
+            color: #4a4a9c;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .main-time-display {
+                flex-direction: column;
+            }
+            
+            .time-card {
+                min-width: 100%;
+            }
+            
+            .digital-clock {
+                font-size: 3rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clock"></i> JavaScript Date & Time Display</h1>
+            <p class="subtitle">Real-time display of the JavaScript Date object with various formatting options</p>
+            <div class="timezone-selector">
+                <label for="timezone">Select Timezone: </label>
+                <select id="timezone">
+                    <option value="local">Local Time</option>
+                    <option value="utc">UTC Time</option>
+                    <option value="est">Eastern Time (EST)</option>
+                    <option value="pst">Pacific Time (PST)</option>
+                    <option value="london">London Time (GMT)</option>
+                    <option value="tokyo">Tokyo Time (JST)</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="main-time-display">
+            <div class="time-card">
+                <h2><i class="far fa-clock"></i> Digital Clock</h2>
+                <div class="digital-clock" id="digitalClock">00:00:00</div>
+                <div class="date-display" id="currentDate">Loading...</div>
+                <div class="timezone" id="currentTimezone">Local Timezone</div>
+            </div>
+
+            <div class="time-card">
+                <h2><i class="fas fa-calendar-alt"></i> Full Date & Time</h2>
+                <div class="time-display" id="fullDateTime">Loading...</div>
+                <div class="date-display" id="fullDate">Loading...</div>
+                <div class="timezone">JavaScript Date Object</div>
+            </div>
+        </div>
+
+        <div class="date-details">
+            <div class="date-item">
+                <div class="label">Day of Week</div>
+                <div class="value" id="dayOfWeek">---</div>
+            </div>
+            <div class="date-item">
+                <div class="label">Day of Month</div>
+                <div class="value" id="dayOfMonth">--</div>
+            </div>
+            <div class="date-item">
+                <div class="label">Month</div>
+                <div class="value" id="month">---</div>
+            </div>
+            <div class="date-item">
+                <div class="label">Year</div>
+                <div class="value" id="year">----</div>
+            </div>
+            <div class="date-item">
+                <div class="label">Week Number</div>
+                <div class="value" id="weekNumber">--</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i> Refresh Time
+            </button>
+            <button class="control-btn secondary" id="copyDateBtn">
+                <i class="far fa-copy"></i> Copy Date Object
+            </button>
+            <button class="control-btn" id="formatToggle">
+                <i class="fas fa-exchange-alt"></i> Toggle Format
+            </button>
+            <button class="control-btn secondary" id="stopwatchBtn">
+                <i class="fas fa-stopwatch"></i> Start Stopwatch
+            </button>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h3><i class="fas fa-info-circle"></i> About JavaScript Date Object</h3>
+                <p>The <code>Date</code> object in JavaScript is used to work with dates and times. It provides methods to get and set date components, format dates, and perform date calculations.</p>
+                <p>When you create a new Date object with <code>new Date()</code>, it captures the current date and time from the user's system.</p>
+                <p>JavaScript dates are based on a time value that is the number of milliseconds since 1 January 1970 UTC (Unix Epoch).</p>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-code"></i> Code Example</h3>
+                <p>To create a new Date object:</p>
+                <code>const now = new Date();</code>
+                <p>To get specific components:</p>
+                <code>const hours = now.getHours();</code><br>
+                <code>const minutes = now.getMinutes();</code><br>
+                <code>const day = now.getDay(); // 0 = Sunday</code>
+                <p>To format as a string:</p>
+                <code>const dateString = now.toDateString();</code><br>
+                <code>const timeString = now.toTimeString();</code>
+            </div>
+
+            <div class="info-card">
+                <h3><i class="fas fa-cogs"></i> Live Date Methods</h3>
+                <p><strong>Timestamp:</strong> <span id="timestamp">Loading...</span></p>
+                <p><strong>ISO Format:</strong> <span id="isoFormat">Loading...</span></p>
+                <p><strong>UTC String:</strong> <span id="utcString">Loading...</span></p>
+                <p><strong>Locale String:</strong> <span id="localeString">Loading...</span></p>
+            </div>
+        </div>
+
+        <div class="date-methods">
+            <h2><i class="fas fa-list-alt"></i> Date Object Methods & Values</h2>
+            <div class="methods-grid">
+                <div class="method-item">
+                    <h4>getFullYear()</h4>
+                    <div class="method-value" id="methodYear">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getMonth() (0-11)</h4>
+                    <div class="method-value" id="methodMonth">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getDate()</h4>
+                    <div class="method-value" id="methodDate">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getDay() (0-6)</h4>
+                    <div class="method-value" id="methodDay">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getHours()</h4>
+                    <div class="method-value" id="methodHours">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getMinutes()</h4>
+                    <div class="method-value" id="methodMinutes">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getSeconds()</h4>
+                    <div class="method-value" id="methodSeconds">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getMilliseconds()</h4>
+                    <div class="method-value" id="methodMilliseconds">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>getTime() (timestamp)</h4>
+                    <div class="method-value" id="methodTimestamp">---</div>
+                </div>
+                <div class="method-item">
+                    <h4>Date.now()</h4>
+                    <div class="method-value" id="methodNow">---</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>JavaScript Date & Time Display | Created with JavaScript Date Object | Updates every second</p>
+            <p>Page loaded at: <span id="pageLoadTime">--:--:--</span> | Last updated: <span id="lastUpdateTime">--:--:--</span></p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const digitalClock = document.getElementById('digitalClock');
+        const currentDate = document.getElementById('currentDate');
+        const fullDateTime = document.getElementById('fullDateTime');
+        const fullDate = document.getElementById('fullDate');
+        const currentTimezone = document.getElementById('currentTimezone');
+        const timezoneSelect = document.getElementById('timezone');
+        
+        // Date detail elements
+        const dayOfWeek = document.getElementById('dayOfWeek');
+        const dayOfMonth = document.getElementById('dayOfMonth');
+        const month = document.getElementById('month');
+        const year = document.getElementById('year');
+        const weekNumber = document.getElementById('weekNumber');
+        
+        // Method display elements
+        const methodYear = document.getElementById('methodYear');
+        const methodMonth = document.getElementById('methodMonth');
+        const methodDate = document.getElementById('methodDate');
+        const methodDay = document.getElementById('methodDay');
+        const methodHours = document.getElementById('methodHours');
+        const methodMinutes = document.getElementById('methodMinutes');
+        const methodSeconds = document.getElementById('methodSeconds');
+        const methodMilliseconds = document.getElementById('methodMilliseconds');
+        const methodTimestamp = document.getElementById('methodTimestamp');
+        const methodNow = document.getElementById('methodNow');
+        
+        // Info display elements
+        const timestamp = document.getElementById('timestamp');
+        const isoFormat = document.getElementById('isoFormat');
+        const utcString = document.getElementById('utcString');
+        const localeString = document.getElementById('localeString');
+        
+        // Footer elements
+        const pageLoadTime = document.getElementById('pageLoadTime');
+        const lastUpdateTime = document.getElementById('lastUpdateTime');
+        
+        // Control buttons
+        const refreshBtn = document.getElementById('refreshBtn');
+        const copyDateBtn = document.getElementById('copyDateBtn');
+        const formatToggle = document.getElementById('formatToggle');
+        const stopwatchBtn = document.getElementById('stopwatchBtn');
+        
+        // Variables
+        let timezone = 'local';
+        let timeFormat24hr = true;
+        let dateFormat = 'full';
+        let stopwatchRunning = false;
+        let stopwatchStartTime = 0;
+        let stopwatchInterval = null;
+        let pageLoadTimestamp = new Date();
+        
+        // Days and months arrays
+        const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const monthsOfYear = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const shortMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        
+        // Timezone offsets (in hours)
+        const timezoneOffsets = {
+            'local': 0,
+            'utc': 0,
+            'est': -5,
+            'pst': -8,
+            'london': 0,
+            'tokyo': 9
+        };
+        
+        // Timezone names
+        const timezoneNames = {
+            'local': 'Local Time',
+            'utc': 'UTC Time',
+            'est': 'Eastern Time (EST)',
+            'pst': 'Pacific Time (PST)',
+            'london': 'London Time (GMT)',
+            'tokyo': 'Tokyo Time (JST)'
+        };
+        
+        // Initialize page load time
+        pageLoadTime.textContent = formatTime(pageLoadTimestamp);
+        
+        // Function to get current date with timezone adjustment
+        function getCurrentDate() {
+            const now = new Date();
+            const offset = timezoneOffsets[timezone] * 60 * 60 * 1000;
+            
+            if (timezone === 'utc') {
+                return new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+            } else if (timezone === 'local') {
+                return now;
+            } else {
+                // For other timezones, adjust from UTC
+                const utcDate = new Date(now.getTime() + (now.getTimezoneOffset() * 60000));
+                return new Date(utcDate.getTime() + offset);
+            }
+        }
+        
+        // Function to format time as HH:MM:SS or hh:MM:SS AM/PM
+        function formatTime(date) {
+            let hours = date.getHours();
+            let minutes = date.getMinutes();
+            let seconds = date.getSeconds();
+            
+            if (!timeFormat24hr) {
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // Convert 0 to 12
+                return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${ampm}`;
+            } else {
+                return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+        
+        // Function to format date
+        function formatDate(date, format = 'full') {
+            const day = daysOfWeek[date.getDay()];
+            const monthName = monthsOfYear[date.getMonth()];
+            const dateNum = date.getDate();
+            const yearNum = date.getFullYear();
+            
+            if (format === 'short') {
+                return `${day.substring(0, 3)}, ${shortMonths[date.getMonth()]} ${dateNum}, ${yearNum}`;
+            } else if (format === 'numeric') {
+                return `${date.getMonth() + 1}/${dateNum}/${yearNum}`;
+            } else {
+                return `${day}, ${monthName} ${dateNum}, ${yearNum}`;
+            }
+        }
+        
+        // Function to get week number of the year
+        function getWeekNumber(date) {
+            const firstDayOfYear = new Date(date.getFullYear(), 0, 1);
+            const pastDaysOfYear = (date - firstDayOfYear) / 86400000;
+            return Math.ceil((pastDaysOfYear + firstDayOfYear.getDay() + 1) / 7);
+        }
+        
+        // Function to update all displays
+        function updateAllDisplays() {
+            const now = getCurrentDate();
+            const updateTime = new Date();
+            
+            // Update digital clock and date
+            digitalClock.textContent = formatTime(now);
+            currentDate.textContent = formatDate(now, dateFormat);
+            currentTimezone.textContent = timezoneNames[timezone];
+            
+            // Update full date and time
+            fullDateTime.textContent = now.toString();
+            fullDate.textContent = now.toDateString();
+            
+            // Update date details
+            dayOfWeek.textContent = daysOfWeek[now.getDay()];
+            dayOfMonth.textContent = now.getDate();
+            month.textContent = monthsOfYear[now.getMonth()];
+            year.textContent = now.getFullYear();
+            weekNumber.textContent = getWeekNumber(now);
+            
+            // Update method displays
+            methodYear.textContent = now.getFullYear();
+            methodMonth.textContent = now.getMonth() + ` (${monthsOfYear[now.getMonth()].substring(0, 3)})`;
+            methodDate.textContent = now.getDate();
+            methodDay.textContent = now.getDay() + ` (${daysOfWeek[now.getDay()].substring(0, 3)})`;
+            methodHours.textContent = now.getHours();
+            methodMinutes.textContent = now.getMinutes();
+            methodSeconds.textContent = now.getSeconds();
+            methodMilliseconds.textContent = now.getMilliseconds();
+            methodTimestamp.textContent = now.getTime();
+            methodNow.textContent = Date.now();
+            
+            // Update info displays
+            timestamp.textContent = now.getTime();
+            isoFormat.textContent = now.toISOString();
+            utcString.textContent = now.toUTCString();
+            localeString.textContent = now.toLocaleString();
+            
+            // Update last update time
+            lastUpdateTime.textContent = formatTime(updateTime);
+            
+            // Highlight current second
+            if (now.getSeconds() % 2 === 0) {
+                digitalClock.classList.add('highlight');
+            } else {
+                digitalClock.classList.remove('highlight');
+            }
+        }
+        
+        // Function to copy date object to clipboard
+        function copyDateToClipboard() {
+            const now = new Date();
+            const dateObject = {
+                dateString: now.toString(),
+                toDateString: now.toDateString(),
+                toTimeString: now.toTimeString(),
+                toISOString: now.toISOString(),
+                toUTCString: now.toUTCString(),
+                toLocaleString: now.toLocaleString(),
+                getTime: now.getTime(),
+                getFullYear: now.getFullYear(),
+                getMonth: now.getMonth(),
+                getDate: now.getDate(),
+                getDay: now.getDay(),
+                getHours: now.getHours(),
+                getMinutes: now.getMinutes(),
+                getSeconds: now.getSeconds(),
+                getMilliseconds: now.getMilliseconds()
+            };
+            
+            const jsonString = JSON.stringify(dateObject, null, 2);
+            
+            navigator.clipboard.writeText(jsonString).then(() => {
+                // Show success message
+                const originalText = copyDateBtn.innerHTML;
+                copyDateBtn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                copyDateBtn.style.background = 'linear-gradient(45deg, #4CAF50, #2E7D32)';
+                
+                setTimeout(() => {
+                    copyDateBtn.innerHTML = originalText;
+                    copyDateBtn.style.background = '';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy date object to clipboard');
+            });
+        }
+        
+        // Function to toggle time format
+        function toggleTimeFormat() {
+            timeFormat24hr = !timeFormat24hr;
+            formatToggle.innerHTML = timeFormat24hr 
+                ? '<i class="fas fa-exchange-alt"></i> Switch to 12hr' 
+                : '<i class="fas fa-exchange-alt"></i> Switch to 24hr';
+        }
+        
+        // Function to toggle date format
+        function toggleDateFormat() {
+            const formats = ['full', 'short', 'numeric'];
+            const currentIndex = formats.indexOf(dateFormat);
+            dateFormat = formats[(currentIndex + 1) % formats.length];
+        }
+        
+        // Function to toggle stopwatch
+        function toggleStopwatch() {
+            if (!stopwatchRunning) {
+                stopwatchStartTime = Date.now();
+                stopwatchInterval = setInterval(updateStopwatch, 10);
+                stopwatchRunning = true;
+                stopwatchBtn.innerHTML = '<i class="fas fa-stop"></i> Stop Stopwatch';
+                stopwatchBtn.style.background = 'linear-gradient(45deg, #FF5722, #D84315)';
+            } else {
+                clearInterval(stopwatchInterval);
+                stopwatchRunning = false;
+                stopwatchBtn.innerHTML = '<i class="fas fa-stopwatch"></i> Start Stopwatch';
+                stopwatchBtn.style.background = '';
+                
+                // Show elapsed time
+                const elapsed = Date.now() - stopwatchStartTime;
+                const seconds = Math.floor(elapsed / 1000);
+                const milliseconds = elapsed % 1000;
+                alert(`Stopwatch stopped!\nElapsed time: ${seconds}.${milliseconds.toString().padStart(3, '0')} seconds`);
+            }
+        }
+        
+        // Function to update stopwatch display
+        function updateStopwatch() {
+            if (!stopwatchRunning) return;
+            
+            const elapsed = Date.now() - stopwatchStartTime;
+            const seconds = Math.floor(elapsed / 1000);
+            const minutes = Math.floor(seconds / 60);
+            const hours = Math.floor(minutes / 60);
+            
+            const displaySeconds = seconds % 60;
+            const displayMinutes = minutes % 60;
+            const displayHours = hours;
+            
+            const formattedTime = `${displayHours.toString().padStart(2, '0')}:${displayMinutes.toString().padStart(2, '0')}:${displaySeconds.toString().padStart(2, '0')}`;
+            
+            // Update the stopwatch button text
+            stopwatchBtn.innerHTML = `<i class="fas fa-stopwatch"></i> ${formattedTime}`;
+        }
+        
+        // Function to create a date object from user input
+        function createCustomDate() {
+            const dateStr = prompt('Enter a date (YYYY-MM-DD) or leave empty for current date:');
+            
+            if (dateStr === null || dateStr.trim() === '') {
+                updateAllDisplays();
+                return;
+            }
+            
+            try {
+                // Try to parse the date
+                const customDate = new Date(dateStr);
+                
+                if (isNaN(customDate.getTime())) {
+                    throw new Error('Invalid date format');
+                }
+                
+                // Update displays with custom date
+                const now = customDate;
+                digitalClock.textContent = formatTime(now);
+                currentDate.textContent = formatDate(now, dateFormat);
+                fullDateTime.textContent = now.toString();
+                fullDate.textContent = now.toDateString();
+                
+                alert(`Date set to: ${now.toString()}`);
+            } catch (error) {
+                alert(`Error: ${error.message}\nPlease use format: YYYY-MM-DD`);
+            }
+        }
+        
+        // Event Listeners
+        timezoneSelect.addEventListener('change', function() {
+            timezone = this.value;
+            updateAllDisplays();
+        });
+        
+        refreshBtn.addEventListener('click', updateAllDisplays);
+        
+        copyDateBtn.addEventListener('click', copyDateToClipboard);
+        
+        formatToggle.addEventListener('click', function() {
+            toggleTimeFormat();
+            updateAllDisplays();
+        });
+        
+        stopwatchBtn.addEventListener('click', toggleStopwatch);
+        
+        // Double click on date toggles format
+        currentDate.addEventListener('dblclick', function() {
+            toggleDateFormat();
+            updateAllDisplays();
+        });
+        
+        // Double click on digital clock creates custom date
+        digitalClock.addEventListener('dblclick', createCustomDate);
+        
+        // Initialize the display
+        updateAllDisplays();
+        
+        // Update the display every second
+        setInterval(updateAllDisplays, 1000);
+        
+        // Update milliseconds display every 50ms for smoother animation
+        setInterval(() => {
+            if (!stopwatchRunning) {
+                const now = getCurrentDate();
+                methodMilliseconds.textContent = now.getMilliseconds();
+                methodNow.textContent = Date.now();
+            }
+        }, 50);
+        
+        // Display a welcome message
+        window.addEventListener('load', function() {
+            const now = new Date();
+            const hour = now.getHours();
+            let greeting;
+            
+            if (hour < 12) greeting = "Good Morning!";
+            else if (hour < 18) greeting = "Good Afternoon!";
+            else greeting = "Good Evening!";
+            
+            console.log(`${greeting} Welcome to JavaScript Date & Time Display`);
+            console.log(`Page loaded at: ${now.toString()}`);
+        });
+    </script>
+</body>
+</html>

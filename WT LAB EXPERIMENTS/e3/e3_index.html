@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Relative Positioning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-arrows-alt"></i> CSS Relative Positioning</h1>
+        <p class="subtitle">Understanding relative positioning in web design</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#intro">Introduction</a></li>
+            <li><a href="#parent">Relative to Parent</a></li>
+            <li><a href="#self">Relative to Self</a></li>
+            <li><a href="#examples">Examples</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="intro" class="intro-section">
+            <h2>What is Relative Positioning?</h2>
+            <div class="definition-box">
+                <p><strong>Relative positioning</strong> moves an element relative to its normal position in the document flow.</p>
+                <p>When you set <code>position: relative</code> on an element, you can then use <code>top</code>, <code>right</code>, <code>bottom</code>, and <code>left</code> properties to move it from where it would normally be positioned.</p>
+            </div>
+        </section>
+
+        <section id="parent" class="parent-section">
+            <h2><i class="fas fa-project-diagram"></i> Relative to Parent Element</h2>
+            <p>Elements positioned relative to their parent container:</p>
+            
+            <div class="parent-container">
+                <h3>Parent Container</h3>
+                <p>This is the parent element with <code>position: relative</code></p>
+                
+                <div class="child-box box-1">
+                    <div class="label">Child 1</div>
+                    <p>Positioned 20px from top, 30px from left of parent</p>
+                    <div class="coordinates">top: 20px; left: 30px;</div>
+                </div>
+                
+                <div class="child-box box-2">
+                    <div class="label">Child 2</div>
+                    <p>Positioned 50px from bottom, 40px from right of parent</p>
+                    <div class="coordinates">bottom: 50px; right: 40px;</div>
+                </div>
+                
+                <div class="child-box box-3">
+                    <div class="label">Child 3</div>
+                    <p>Positioned 100px from top, 60px from left of parent</p>
+                    <div class="coordinates">top: 100px; left: 60px;</div>
+                </div>
+                
+                <div class="child-box box-4">
+                    <div class="label">Child 4</div>
+                    <p>Normal position in flow (no relative positioning)</p>
+                    <div class="coordinates">No positioning</div>
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3>How it works:</h3>
+                <ul>
+                    <li>The parent container has <code>position: relative</code></li>
+                    <li>Child elements use offsets relative to the parent's boundaries</li>
+                    <li>The parent's position establishes a new coordinate system</li>
+                    <li>Other content flows normally around the parent</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="self" class="self-section">
+            <h2><i class="fas fa-arrows-alt"></i> Relative to Itself (Original Position)</h2>
+            <p>Elements positioned relative to their original position in the document flow:</p>
+            
+            <div class="flow-container">
+                <div class="flow-item normal">
+                    <div class="label">Normal</div>
+                    <p>This element is in normal flow</p>
+                </div>
+                
+                <div class="flow-item relative-right">
+                    <div class="label">Moved Right</div>
+                    <p>Positioned 50px right from its original spot</p>
+                    <div class="coordinates">left: 50px;</div>
+                </div>
+                
+                <div class="flow-item relative-down">
+                    <div class="label">Moved Down</div>
+                    <p>Positioned 40px down from its original spot</p>
+                    <div class="coordinates">top: 40px;</div>
+                </div>
+                
+                <div class="flow-item relative-up-left">
+                    <div class="label">Moved Up & Left</div>
+                    <p>Positioned -30px up and -20px left from original</p>
+                    <div class="coordinates">top: -30px; left: -20px;</div>
+                </div>
+                
+                <div class="flow-item normal">
+                    <div class="label">Normal</div>
+                    <p>This element follows in normal flow</p>
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3>Key Points:</h3>
+                <ul>
+                    <li>Elements are moved from their original position in the flow</li>
+                    <li>The space they would have occupied is preserved</li>
+                    <li>Other elements don't reposition to fill the gap</li>
+                    <li>Can use negative values to move elements in opposite directions</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="examples" class="examples-section">
+            <h2><i class="fas fa-lightbulb"></i> Practical Examples</h2>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <div class="example-icon"><i class="fas fa-mouse-pointer"></i></div>
+                    <h3>Button Effects</h3>
+                    <div class="button-demo">
+                        <button class="hover-button">Hover Me</button>
+                    </div>
+                    <p>Button moves slightly on hover using relative positioning</p>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3>Layered Elements</h3>
+                    <div class="layered-demo">
+                        <div class="layer base-layer">Base</div>
+                        <div class="layer middle-layer">Middle</div>
+                        <div class="layer top-layer">Top</div>
+                    </div>
+                    <p>Create depth by layering elements with relative positioning</p>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-icon"><i class="fas fa-align-left"></i></div>
+                    <h3>Text Offset</h3>
+                    <div class="text-demo">
+                        <p class="offset-text">This text is offset from its original position</p>
+                        <p class="normal-text">Normal text for comparison</p>
+                    </div>
+                    <p>Create emphasis by offsetting text elements</p>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-icon"><i class="fas fa-code"></i></div>
+                    <h3>Code Example</h3>
+                    <div class="code-demo">
+<pre><code>.relative-element {
+    position: relative;
+    top: 20px;
+    left: 15px;
+}
+
+.relative-to-parent {
+    position: relative;
+}
+
+.child-element {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}</code></pre>
+                    </div>
+                    <p>CSS code showing relative positioning syntax</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="summary-section">
+            <h2><i class="fas fa-check-circle"></i> Summary</h2>
+            <div class="summary-content">
+                <div class="summary-point">
+                    <h3>Relative to Parent</h3>
+                    <ul>
+                        <li>Parent must have <code>position: relative</code></li>
+                        <li>Children can be positioned absolutely within parent</li>
+                        <li>Useful for creating contained layouts</li>
+                    </ul>
+                </div>
+                
+                <div class="summary-point">
+                    <h3>Relative to Self</h3>
+                    <ul>
+                        <li>Element moves from its original position</li>
+                        <li>Original space in document flow is preserved</li>
+                        <li>Great for micro-adjustments and effects</li>
+                    </ul>
+                </div>
+                
+                <div class="summary-point">
+                    <h3>When to Use</h3>
+                    <ul>
+                        <li>Minor positioning adjustments</li>
+                        <li>Creating positioning context for absolute children</li>
+                        <li>Visual effects without disrupting layout</li>
+                        <li>Overlapping elements in a controlled way</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CSS Relative Positioning</h3>
+                <p>A demonstration of how relative positioning works in CSS</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Key Properties</h3>
+                <ul>
+                    <li><code>position: relative</code></li>
+                    <li><code>top / right / bottom / left</code></li>
+                    <li><code>z-index</code> (for layering)</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Try It Yourself</h3>
+                <p>Experiment with different offset values to see how elements move!</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>Created for CSS Positioning Demonstration &copy; 2023</p>
+        </div>
+    </footer>
+
+    <div class="position-indicator">
+        <div class="indicator-content">
+            <span>Positioning Demo Active</span>
+            <div class="indicator-dot"></div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* Reset and basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #f0f0f0;
+}
+
+.wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.container {
+    background-color: white;
+    border: 2px solid #333;
+    padding: 20px;
+    margin-bottom: 30px;
+    position: relative;
+    min-height: 200px;
+}
+
+/* Floating boxes */
+.floating-box {
+    width: 300px;
+    height: 150px;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.box1 {
+    background-color: rgba(52, 152, 219, 0.8); /* Blue with transparency */
+    color: white;
+    border: 2px solid #2980b9;
+    float: left; /* First float */
+    z-index: 1;
+}
+
+.box2 {
+    background-color: rgba(231, 76, 60, 0.8); /* Red with transparency */
+    color: white;
+    border: 2px solid #c0392b;
+    float: left; /* Second float */
+    margin-left: -100px; /* This creates the overlap */
+    margin-top: 50px; /* Moves it down to show overlap */
+    z-index: 2;
+}
+
+/* Clearfix to handle floats */
+.clearfix {
+    clear: both;
+}
+
+/* Regular content */
+.content {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.content p {
+    margin-bottom: 15px;
+    color: #555;
+}

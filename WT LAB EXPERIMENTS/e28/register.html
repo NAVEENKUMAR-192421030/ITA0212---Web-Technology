@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {font-family: Arial; padding: 20px; background: #f0f0f0;}
+        form {background: white; padding: 20px; border-radius: 5px; max-width: 400px;}
+        input {padding: 8px; margin: 5px 0; width: 100%;}
+        button {background: blue; color: white; padding: 10px; border: none; cursor: pointer;}
+    </style>
+</head>
+<body>
+    <h2>Student Registration</h2>
+    <form action="DisplayServlet" method="post">
+        Name: <input type="text" name="name" required><br>
+        Email: <input type="email" name="email" required><br>
+        Course: 
+        <select name="course">
+            <option>Computer Science</option>
+            <option>Mathematics</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+        </select><br>
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>

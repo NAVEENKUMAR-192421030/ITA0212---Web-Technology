@@ -1,0 +1,498 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f7fa;
+    padding-bottom: 40px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, #4a6fa5, #2c3e50);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header .subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Navigation */
+nav {
+    background-color: white;
+    padding: 1rem;
+    margin: 0 auto 2rem;
+    max-width: 1200px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #4a6fa5;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+nav a:hover {
+    background-color: #4a6fa5;
+    color: white;
+}
+
+/* Main Content */
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+section {
+    margin-bottom: 3rem;
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #eaeaea;
+}
+
+h3 {
+    color: #4a6fa5;
+    margin-bottom: 1rem;
+}
+
+/* Introduction Section */
+.intro-section .definition-box {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 6px;
+    border-left: 4px solid #4a6fa5;
+}
+
+code {
+    background-color: #eef2f7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+    color: #2c3e50;
+}
+
+/* Parent Relative Positioning Section */
+.parent-section .parent-container {
+    position: relative; /* This is crucial - creates positioning context */
+    background-color: #e8f4f8;
+    border: 2px dashed #4a6fa5;
+    border-radius: 8px;
+    padding: 2rem;
+    min-height: 400px;
+    margin-bottom: 2rem;
+}
+
+.parent-container h3 {
+    color: #2c3e50;
+    text-align: center;
+}
+
+.parent-container > p {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.child-box {
+    width: 200px;
+    padding: 1rem;
+    border-radius: 6px;
+    color: white;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.child-box .label {
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.child-box .coordinates {
+    font-family: 'Courier New', monospace;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* Child boxes positioned relative to parent */
+.box-1 {
+    background-color: #3498db;
+    position: relative;
+    top: 20px;  /* Relative to parent's top */
+    left: 30px; /* Relative to parent's left */
+}
+
+.box-2 {
+    background-color: #2ecc71;
+    position: relative;
+    bottom: 50px; /* Relative to parent's bottom */
+    right: 40px;  /* Relative to parent's right */
+}
+
+.box-3 {
+    background-color: #9b59b6;
+    position: relative;
+    top: 100px;  /* Relative to parent's top */
+    left: 60px;  /* Relative to parent's left */
+}
+
+.box-4 {
+    background-color: #e74c3c;
+    /* No relative positioning - stays in normal flow */
+}
+
+/* Explanation boxes */
+.explanation {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.explanation ul {
+    padding-left: 1.5rem;
+}
+
+.explanation li {
+    margin-bottom: 0.5rem;
+}
+
+/* Self Relative Positioning Section */
+.self-section .flow-container {
+    background-color: #f0f7ff;
+    border: 1px solid #d1e3ff;
+    border-radius: 8px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.flow-item {
+    background-color: white;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s;
+}
+
+.flow-item.normal {
+    border-color: #95a5a6;
+}
+
+.flow-item.relative-right {
+    background-color: #e8f6f3;
+    border-color: #1abc9c;
+    position: relative;
+    left: 50px; /* Moves right from original position */
+}
+
+.flow-item.relative-down {
+    background-color: #fef9e7;
+    border-color: #f1c40f;
+    position: relative;
+    top: 40px; /* Moves down from original position */
+}
+
+.flow-item.relative-up-left {
+    background-color: #fdedec;
+    border-color: #e74c3c;
+    position: relative;
+    top: -30px; /* Moves up from original position */
+    left: -20px; /* Moves left from original position */
+}
+
+/* Examples Section */
+.examples-section .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.example-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+}
+
+.example-icon {
+    font-size: 2.5rem;
+    color: #4a6fa5;
+    margin-bottom: 1rem;
+}
+
+/* Button Example */
+.hover-button {
+    padding: 0.75rem 1.5rem;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative; /* Allows movement relative to itself */
+}
+
+.hover-button:hover {
+    background-color: #3a5a80;
+    top: -3px; /* Moves up slightly on hover */
+    left: 3px; /* Moves right slightly on hover */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Layered Elements Example */
+.layered-demo {
+    position: relative;
+    height: 120px;
+    margin: 1rem 0;
+}
+
+.layer {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+}
+
+.base-layer {
+    background-color: #3498db;
+    position: relative;
+    top: 0;
+    left: 0;
+}
+
+.middle-layer {
+    background-color: #2ecc71;
+    position: relative;
+    top: -80px; /* Overlaps base layer */
+    left: 20px;
+    z-index: 1;
+}
+
+.top-layer {
+    background-color: #9b59b6;
+    position: relative;
+    top: -160px; /* Overlaps both layers */
+    left: 40px;
+    z-index: 2;
+}
+
+/* Text Offset Example */
+.text-demo {
+    margin: 1rem 0;
+}
+
+.offset-text {
+    position: relative;
+    top: 10px;
+    left: 15px;
+    background-color: #e8f6f3;
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.normal-text {
+    padding: 0.5rem;
+}
+
+/* Code Example */
+.code-demo {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 1rem;
+    border-radius: 6px;
+    text-align: left;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+/* Summary Section */
+.summary-section .summary-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.summary-point {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 6px;
+}
+
+.summary-point ul {
+    padding-left: 1.5rem;
+}
+
+.summary-point li {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background-color: #2c3e50;
+    color: white;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+    color: #4a6fa5;
+    margin-bottom: 1rem;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-section li {
+    margin-bottom: 0.5rem;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #4a6fa5;
+    color: #95a5a6;
+}
+
+/* Position Indicator */
+.position-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #4a6fa5;
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.indicator-content {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.indicator-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .parent-container {
+        min-height: 500px;
+    }
+    
+    .child-box {
+        width: 150px;
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Additional visual guides */
+.parent-container::before {
+    content: "Parent Container Boundary";
+    position: absolute;
+    top: -25px;
+    left: 10px;
+    background-color: #4a6fa5;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.flow-container::before {
+    content: "Document Flow Container";
+    position: relative;
+    top: -15px;
+    background-color: #4a6fa5;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1rem;
+}

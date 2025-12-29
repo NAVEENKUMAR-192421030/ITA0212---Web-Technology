@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearest Odd Numbers Finder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        h2 {
+            color: #4a6fa5;
+            margin: 20px 0 10px 0;
+        }
+        
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a6fa5;
+        }
+        
+        .input-section {
+            margin-bottom: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+            margin-bottom: 10px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3a5a80;
+        }
+        
+        .results {
+            margin-top: 30px;
+        }
+        
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        .result-table th, .result-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .result-table th {
+            background-color: #4a6fa5;
+            color: white;
+        }
+        
+        .result-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .odd-number {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        
+        .even-number {
+            color: #388e3c;
+        }
+        
+        .error {
+            color: #d32f2f;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .examples {
+            background-color: #f1f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .example-item {
+            margin-bottom: 10px;
+        }
+        
+        .example-input {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .example-output {
+            color: #4a6fa5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Nearest Odd Numbers Finder</h1>
+        
+        <div class="instructions">
+            <p><strong>How to use:</strong> Enter numbers separated by spaces, commas, or new lines. The program will find and display the nearest odd number for each input.</p>
+            <p><strong>Note:</strong> If a number is already odd, it will be displayed as is. If it's even, the nearest odd number will be calculated.</p>
+        </div>
+        
+        <div class="input-section">
+            <h2>Enter Numbers</h2>
+            <textarea id="numberInput" placeholder="Enter numbers here (e.g., 2, 5, 8, 11, 14.5, -3, -6)"></textarea>
+            
+            <div class="button-group">
+                <button onclick="processNumbers()">Find Nearest Odd Numbers</button>
+                <button onclick="clearInput()">Clear Input</button>
+                <button onclick="loadExample()">Load Example</button>
+            </div>
+            
+            <div id="errorMessage" class="error"></div>
+        </div>
+        
+        <div class="results">
+            <h2>Results</h2>
+            <div id="resultSummary"></div>
+            <table class="result-table" id="resultTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Original Number</th>
+                        <th>Type</th>
+                        <th>Nearest Odd Number</th>
+                    </tr>
+                </thead>
+                <tbody id="resultBody">
+                    <!-- Results will be inserted here -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="examples">
+            <h3>Examples:</h3>
+            <div class="example-item">
+                <span class="example-input">Input: 2, 4, 6, 8</span> → 
+                <span class="example-output">Output: 1, 3, 5, 7</span>
+            </div>
+            <div class="example-item">
+                <span class="example-input">Input: 3, 7, 9, 11</span> → 
+                <span class="example-output">Output: 3, 7, 9, 11 (already odd)</span>
+            </div>
+            <div class="example-item">
+                <span class="example-input">Input: 14.3, 15.7, 10.5</span> → 
+                <span class="example-output">Output: 13, 15, 11</span>
+            </div>
+            <div class="example-item">
+                <span class="example-input">Input: -4, -5, -6.5</span> → 
+                <span class="example-output">Output: -5, -5, -7</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to find the nearest odd number
+        function findNearestOdd(number) {
+            // Check if the number is already odd
+            if (Math.abs(number) % 2 === 1) {
+                return number;
+            }
+            
+            // For even numbers or decimals, find the nearest odd
+            const floor = Math.floor(number);
+            const ceil = Math.ceil(number);
+            
+            // Check if floor is odd
+            if (Math.abs(floor) % 2 === 1) {
+                // Check if ceil is also odd (happens when number is odd decimal)
+                if (Math.abs(ceil) % 2 === 1) {
+                    // Return the nearest one
+                    return (Math.abs(number - floor) < Math.abs(number - ceil)) ? floor : ceil;
+                }
+                return floor;
+            }
+            
+            // Check if ceil is odd
+            if (Math.abs(ceil) % 2 === 1) {
+                return ceil;
+            }
+            
+            // If both floor and ceil are even, we need to check further
+            // This happens with even integers
+            return (number > 0) ? number - 1 : number + 1;
+        }
+        
+        // Function to parse input and extract numbers
+        function parseInput(input) {
+            // Remove extra spaces and split by common separators
+            const cleanedInput = input.trim();
+            
+            // Split by spaces, commas, or new lines
+            const parts = cleanedInput.split(/[\s,]+/);
+            
+            const numbers = [];
+            const invalidEntries = [];
+            
+            // Parse each part
+            for (let i = 0; i < parts.length; i++) {
+                const part = parts[i].trim();
+                
+                // Skip empty parts
+                if (part === '') continue;
+                
+                // Try to parse as a number
+                const num = parseFloat(part);
+                
+                // Check if it's a valid number
+                if (!isNaN(num) && isFinite(num)) {
+                    numbers.push(num);
+                } else {
+                    invalidEntries.push(part);
+                }
+            }
+            
+            return { numbers, invalidEntries };
+        }
+        
+        // Main function to process numbers
+        function processNumbers() {
+            const input = document.getElementById('numberInput').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const resultBody = document.getElementById('resultBody');
+            const resultSummary = document.getElementById('resultSummary');
+            
+            // Clear previous results and errors
+            errorDiv.style.display = 'none';
+            resultBody.innerHTML = '';
+            resultSummary.innerHTML = '';
+            
+            // Parse input
+            const { numbers, invalidEntries } = parseInput(input);
+            
+            // Show error if no valid numbers found
+            if (numbers.length === 0) {
+                errorDiv.textContent = 'Please enter valid numbers.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+            
+            // Show warning for invalid entries
+            if (invalidEntries.length > 0) {
+                errorDiv.textContent = `Ignored invalid entries: ${invalidEntries.join(', ')}`;
+                errorDiv.style.display = 'block';
+            }
+            
+            // Process each number
+            const results = [];
+            for (let i = 0; i < numbers.length; i++) {
+                const original = numbers[i];
+                const nearestOdd = findNearestOdd(original);
+                const type = (Math.abs(original) % 2 === 1 && Number.isInteger(original)) ? 'Odd' : 'Even/Decimal';
+                
+                results.push({
+                    index: i + 1,
+                    original: original,
+                    type: type,
+                    nearestOdd: nearestOdd
+                });
+            }
+            
+            // Display results in table
+            for (const result of results) {
+                const row = document.createElement('tr');
+                
+                // Index cell
+                const indexCell = document.createElement('td');
+                indexCell.textContent = result.index;
+                
+                // Original number cell
+                const originalCell = document.createElement('td');
+                originalCell.textContent = result.original;
+                originalCell.className = result.type === 'Odd' ? 'odd-number' : 'even-number';
+                
+                // Type cell
+                const typeCell = document.createElement('td');
+                typeCell.textContent = result.type;
+                
+                // Nearest odd cell
+                const oddCell = document.createElement('td');
+                oddCell.textContent = result.nearestOdd;
+                oddCell.className = 'odd-number';
+                
+                // Add cells to row
+                row.appendChild(indexCell);
+                row.appendChild(originalCell);
+                row.appendChild(typeCell);
+                row.appendChild(oddCell);
+                
+                // Add row to table
+                resultBody.appendChild(row);
+            }
+            
+            // Show summary
+            const oddCount = results.filter(r => r.type === 'Odd').length;
+            const evenCount = results.length - oddCount;
+            
+            resultSummary.innerHTML = `
+                <p><strong>Processed ${results.length} numbers:</strong></p>
+                <p>• ${oddCount} numbers were already odd</p>
+                <p>• ${evenCount} numbers were converted to nearest odd</p>
+                <p><strong>Nearest odd numbers:</strong> ${results.map(r => r.nearestOdd).join(', ')}</p>
+            `;
+        }
+        
+        // Function to clear input
+        function clearInput() {
+            document.getElementById('numberInput').value = '';
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('resultBody').innerHTML = '';
+            document.getElementById('resultSummary').innerHTML = '';
+        }
+        
+        // Function to load example
+        function loadExample() {
+            const examples = [
+                "2, 4, 6, 8, 10",
+                "3, 7, 9, 11, 15",
+                "14.3, 15.7, 10.5, 12.8",
+                "-4, -5, -6.5, -7.2, -8",
+                "0, 1, 2, 3, 4, 5"
+            ];
+            
+            // Pick a random example
+            const randomIndex = Math.floor(Math.random() * examples.length);
+            document.getElementById('numberInput').value = examples[randomIndex];
+            
+            // Clear previous results
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('resultBody').innerHTML = '';
+            document.getElementById('resultSummary').innerHTML = '';
+        }
+        
+        // Add event listener for Enter key
+        document.getElementById('numberInput').addEventListener('keydown', function(event) {
+            if (event.ctrlKey && event.key === 'Enter') {
+                processNumbers();
+            }
+        });
+        
+        // Initialize with an example
+        window.onload = function() {
+            document.getElementById('numberInput').value = "2, 5, 8, 11, 14.5, -3, -6";
+        };
+    </script>
+</body>
+</html>

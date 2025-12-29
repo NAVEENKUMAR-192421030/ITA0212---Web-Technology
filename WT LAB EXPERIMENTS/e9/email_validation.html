@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .validation-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        h2, h3 {
+            color: #34495e;
+            margin-top: 0;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 20px 0;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .validate-btn {
+            background-color: #27ae60;
+        }
+        
+        .validate-btn:hover {
+            background-color: #219653;
+        }
+        
+        .reset-btn {
+            background-color: #e74c3c;
+        }
+        
+        .reset-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            min-height: 20px;
+            display: none;
+        }
+        
+        .valid {
+            background-color: #d5f4e6;
+            color: #27ae60;
+            border: 1px solid #27ae60;
+            display: block;
+        }
+        
+        .invalid {
+            background-color: #ffe6e6;
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            display: block;
+        }
+        
+        .email-list {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        
+        .email-item {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: white;
+            border-radius: 3px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .rules {
+            background-color: #fff8e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .rules ul {
+            padding-left: 20px;
+        }
+        
+        .rules li {
+            margin-bottom: 8px;
+        }
+        
+        .test-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .test-case {
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .test-case:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .valid-email {
+            border-left: 4px solid #27ae60;
+        }
+        
+        .invalid-email {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        code {
+            background-color: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-valid {
+            background-color: #27ae60;
+        }
+        
+        .status-invalid {
+            background-color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📧 Email Validation System</h1>
+        
+        <!-- Email Validation Form -->
+        <div class="validation-section">
+            <h2>Email Validation</h2>
+            <p>Enter an email address to validate it against standard email format rules:</p>
+            
+            <input type="text" id="emailInput" placeholder="Enter email address (e.g., user@example.com)">
+            
+            <button class="validate-btn" onclick="validateEmail()">Validate Email</button>
+            <button class="reset-btn" onclick="resetForm()">Reset</button>
+            
+            <div id="validationResult" class="result"></div>
+            
+            <div class="rules">
+                <h3>Email Validation Rules:</h3>
+                <ul>
+                    <li>Must contain exactly one <code>@</code> symbol</li>
+                    <li>Local part (before @) must be 1-64 characters</li>
+                    <li>Domain part (after @) must be valid</li>
+                    <li>Domain must contain at least one dot <code>.</code></li>
+                    <li>No spaces allowed in email</li>
+                    <li>Only allowed special characters: <code>._%+-</code> in local part</li>
+                    <li>Top-level domain must be 2-6 letters</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Bulk Email Validation -->
+        <div class="validation-section">
+            <h2>Bulk Email Validation</h2>
+            <p>Enter multiple email addresses (one per line) to validate all at once:</p>
+            
+            <textarea id="bulkEmails" rows="5" placeholder="Enter multiple email addresses, one per line:
+user1@example.com
+user2@gmail.com
+invalid-email
+another@domain.org"></textarea>
+            
+            <button class="validate-btn" onclick="validateBulkEmails()">Validate All Emails</button>
+            
+            <div id="bulkValidationResult" class="result"></div>
+            
+            <div id="emailList" class="email-list">
+                <!-- Validated emails will appear here -->
+            </div>
+        </div>
+        
+        <!-- Test Cases Section -->
+        <div class="validation-section">
+            <h2>Test Email Addresses</h2>
+            <p>Click on any test email to validate it:</p>
+            
+            <div class="test-cases">
+                <!-- Valid Emails -->
+                <div class="test-case valid-email" onclick="testEmail('test@example.com')">
+                    <span class="status-indicator status-valid"></span>test@example.com
+                </div>
+                <div class="test-case valid-email" onclick="testEmail('user.name@domain.co.uk')">
+                    <span class="status-indicator status-valid"></span>user.name@domain.co.uk
+                </div>
+                <div class="test-case valid-email" onclick="testEmail('first.last@company.org')">
+                    <span class="status-indicator status-valid"></span>first.last@company.org
+                </div>
+                <div class="test-case valid-email" onclick="testEmail('john_doe123@gmail.com')">
+                    <span class="status-indicator status-valid"></span>john_doe123@gmail.com
+                </div>
+                <div class="test-case valid-email" onclick="testEmail('admin@sub.domain.com')">
+                    <span class="status-indicator status-valid"></span>admin@sub.domain.com
+                </div>
+                
+                <!-- Invalid Emails -->
+                <div class="test-case invalid-email" onclick="testEmail('invalid-email')">
+                    <span class="status-indicator status-invalid"></span>invalid-email
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user@.com')">
+                    <span class="status-indicator status-invalid"></span>user@.com
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('@domain.com')">
+                    <span class="status-indicator status-invalid"></span>@domain.com
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user@domain')">
+                    <span class="status-indicator status-invalid"></span>user@domain
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user name@domain.com')">
+                    <span class="status-indicator status-invalid"></span>user name@domain.com
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user@domain..com')">
+                    <span class="status-indicator status-invalid"></span>user@domain..com
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user@domain.c')">
+                    <span class="status-indicator status-invalid"></span>user@domain.c
+                </div>
+                <div class="test-case invalid-email" onclick="testEmail('user@@domain.com')">
+                    <span class="status-indicator status-invalid"></span>user@@domain.com
+                </div>
+            </div>
+        </div>
+        
+        <!-- Validation Summary -->
+        <div class="validation-section">
+            <h2>Validation Summary</h2>
+            <div id="validationSummary">
+                <p>No validations performed yet. Enter an email above to start.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Email validation function using regex
+        function isValidEmail(email) {
+            // Comprehensive email validation regex
+            const emailRegex = /^[a-zA-Z0-9._%+-]{1,64}@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            
+            // Additional checks
+            if (!email) return false;
+            if (email.includes(' ')) return false;
+            if (email.split('@').length !== 2) return false;
+            
+            const parts = email.split('@');
+            const localPart = parts[0];
+            const domainPart = parts[1];
+            
+            // Check local part length
+            if (localPart.length < 1 || localPart.length > 64) return false;
+            
+            // Check domain part
+            if (!domainPart.includes('.')) return false;
+            if (domainPart.startsWith('.') || domainPart.endsWith('.')) return false;
+            if (domainPart.includes('..')) return false;
+            
+            // Check TLD length
+            const tld = domainPart.split('.').pop();
+            if (tld.length < 2 || tld.length > 6) return false;
+            
+            // Final regex test
+            return emailRegex.test(email);
+        }
+        
+        // Single email validation
+        function validateEmail() {
+            const emailInput = document.getElementById('emailInput');
+            const email = emailInput.value.trim();
+            const resultDiv = document.getElementById('validationResult');
+            
+            if (!email) {
+                resultDiv.innerHTML = 'Please enter an email address';
+                resultDiv.className = 'result invalid';
+                return;
+            }
+            
+            const isValid = isValidEmail(email);
+            
+            if (isValid) {
+                resultDiv.innerHTML = `✅ <strong>Valid Email:</strong> ${email}`;
+                resultDiv.className = 'result valid';
+                updateValidationSummary(email, true);
+            } else {
+                resultDiv.innerHTML = `❌ <strong>Invalid Email:</strong> ${email}<br>
+                <small>Please check the email format and try again.</small>`;
+                resultDiv.className = 'result invalid';
+                updateValidationSummary(email, false);
+            }
+        }
+        
+        // Bulk email validation
+        function validateBulkEmails() {
+            const bulkTextarea = document.getElementById('bulkEmails');
+            const emails = bulkTextarea.value.split('\n').map(e => e.trim()).filter(e => e);
+            const resultDiv = document.getElementById('bulkValidationResult');
+            const emailListDiv = document.getElementById('emailList');
+            
+            if (emails.length === 0) {
+                resultDiv.innerHTML = 'Please enter at least one email address';
+                resultDiv.className = 'result invalid';
+                emailListDiv.innerHTML = '';
+                return;
+            }
+            
+            let validCount = 0;
+            let invalidCount = 0;
+            emailListDiv.innerHTML = '';
+            
+            emails.forEach(email => {
+                const isValid = isValidEmail(email);
+                
+                const emailItem = document.createElement('div');
+                emailItem.className = 'email-item';
+                
+                if (isValid) {
+                    emailItem.innerHTML = `✅ <strong>${email}</strong>`;
+                    emailItem.style.borderLeftColor = '#27ae60';
+                    validCount++;
+                } else {
+                    emailItem.innerHTML = `❌ <strong>${email}</strong>`;
+                    emailItem.style.borderLeftColor = '#e74c3c';
+                    invalidCount++;
+                }
+                
+                emailListDiv.appendChild(emailItem);
+            });
+            
+            resultDiv.innerHTML = `📊 <strong>Validation Complete:</strong> ${validCount} valid, ${invalidCount} invalid out of ${emails.length} emails`;
+            resultDiv.className = 'result ' + (invalidCount === 0 ? 'valid' : 'invalid');
+        }
+        
+        // Test email from test cases
+        function testEmail(email) {
+            document.getElementById('emailInput').value = email;
+            validateEmail();
+        }
+        
+        // Reset form
+        function resetForm() {
+            document.getElementById('emailInput').value = '';
+            document.getElementById('bulkEmails').value = '';
+            document.getElementById('validationResult').innerHTML = '';
+            document.getElementById('validationResult').className = 'result';
+            document.getElementById('bulkValidationResult').innerHTML = '';
+            document.getElementById('bulkValidationResult').className = 'result';
+            document.getElementById('emailList').innerHTML = '';
+            document.getElementById('validationSummary').innerHTML = 
+                '<p>Form reset. Enter an email above to start validation.</p>';
+        }
+        
+        // Update validation summary
+        function updateValidationSummary(email, isValid) {
+            const summaryDiv = document.getElementById('validationSummary');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let summary = summaryDiv.innerHTML;
+            if (summary.includes('No validations')) {
+                summary = '';
+            }
+            
+            const status = isValid ? '✅ Valid' : '❌ Invalid';
+            summary = `<div style="margin-bottom: 10px; padding: 8px; background-color: ${isValid ? '#d5f4e6' : '#ffe6e6'}; border-radius: 4px;">
+                <strong>${email}</strong> - ${status} at ${timestamp}
+            </div>` + summary;
+            
+            summaryDiv.innerHTML = summary;
+        }
+        
+        // Initialize with an example
+        window.onload = function() {
+            document.getElementById('emailInput').value = 'test@example.com';
+            validateEmail();
+        };
+    </script>
+</body>
+</html>

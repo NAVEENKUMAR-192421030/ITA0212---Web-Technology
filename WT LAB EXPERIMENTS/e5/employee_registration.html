@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="form-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-user-tie"></i>
+                    <h1>Employee Registration</h1>
+                </div>
+                <p class="tagline">Help us collect employee details for better organization management</p>
+            </div>
+        </header>
+
+        <main class="form-container">
+            <div class="form-intro">
+                <h2><i class="fas fa-clipboard-list"></i> Employee Details Form</h2>
+                <p>Please fill out all the required fields below. All information will be kept confidential and used solely for organizational purposes.</p>
+                <div class="progress-bar">
+                    <div class="progress-step active">1</div>
+                    <div class="progress-step">2</div>
+                    <div class="progress-step">3</div>
+                </div>
+            </div>
+
+            <form id="employeeForm" action="#" method="POST">
+                <!-- Personal Information Section -->
+                <fieldset class="form-section">
+                    <legend><i class="fas fa-id-card"></i> Personal Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="employerName">
+                            <i class="fas fa-user"></i> Employer's Full Name <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <input type="text" id="employerName" name="employerName" placeholder="Enter your full name" required>
+                            <i class="fas fa-check-circle validation-icon"></i>
+                        </div>
+                        <small class="hint">Enter your full name as per official records</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="employeeId">
+                            <i class="fas fa-id-badge"></i> Employee ID <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <input type="text" id="employeeId" name="employeeId" placeholder="e.g., EMP2023001" required pattern="[A-Za-z0-9]+">
+                            <i class="fas fa-check-circle validation-icon"></i>
+                        </div>
+                        <small class="hint">Enter your unique employee identification number</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mobileNumber">
+                            <i class="fas fa-mobile-alt"></i> Mobile Number <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="e.g., 9876543210" required pattern="[0-9]{10}">
+                            <i class="fas fa-check-circle validation-icon"></i>
+                        </div>
+                        <small class="hint">Enter 10-digit mobile number without country code</small>
+                    </div>
+                </fieldset>
+
+                <!-- Address Information Section -->
+                <fieldset class="form-section">
+                    <legend><i class="fas fa-home"></i> Address Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="address">
+                            <i class="fas fa-map-marker-alt"></i> Complete Address <span class="required">*</span>
+                        </label>
+                        <div class="input-with-icon">
+                            <textarea id="address" name="address" rows="3" placeholder="Enter your complete address including street, area, landmark" required></textarea>
+                            <i class="fas fa-check-circle validation-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="city">
+                                <i class="fas fa-city"></i> City <span class="required">*</span>
+                            </label>
+                            <div class="select-with-icon">
+                                <select id="city" name="city" required>
+                                    <option value="" disabled selected>Select your city</option>
+                                    <option value="newyork">New York</option>
+                                    <option value="losangeles">Los Angeles</option>
+                                    <option value="chicago">Chicago</option>
+                                    <option value="houston">Houston</option>
+                                    <option value="phoenix">Phoenix</option>
+                                    <option value="philadelphia">Philadelphia</option>
+                                    <option value="sanantonio">San Antonio</option>
+                                    <option value="sandiego">San Diego</option>
+                                    <option value="dallas">Dallas</option>
+                                    <option value="sanfrancisco">San Francisco</option>
+                                    <option value="austin">Austin</option>
+                                    <option value="jacksonville">Jacksonville</option>
+                                    <option value="columbus">Columbus</option>
+                                    <option value="charlotte">Charlotte</option>
+                                    <option value="indianapolis">Indianapolis</option>
+                                    <option value="seattle">Seattle</option>
+                                    <option value="denver">Denver</option>
+                                    <option value="washington">Washington DC</option>
+                                    <option value="boston">Boston</option>
+                                    <option value="nashville">Nashville</option>
+                                    <option value="detroit">Detroit</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group half-width">
+                            <label for="zipCode">
+                                <i class="fas fa-mail-bulk"></i> ZIP Code <span class="required">*</span>
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="zipCode" name="zipCode" placeholder="e.g., 10001" required pattern="[0-9]{5}">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Employment Details Section -->
+                <fieldset class="form-section">
+                    <legend><i class="fas fa-briefcase"></i> Employment Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="department">
+                            <i class="fas fa-building"></i> Department <span class="required">*</span>
+                        </label>
+                        <div class="select-with-icon">
+                            <select id="department" name="department" required>
+                                <option value="" disabled selected>Select your department</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="it">Information Technology</option>
+                                <option value="finance">Finance</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="sales">Sales</option>
+                                <option value="operations">Operations</option>
+                                <option value="rnd">Research & Development</option>
+                                <option value="production">Production</option>
+                                <option value="logistics">Logistics</option>
+                                <option value="customer">Customer Service</option>
+                                <option value="legal">Legal</option>
+                                <option value="admin">Administration</option>
+                                <option value="quality">Quality Assurance</option>
+                                <option value="training">Training & Development</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="designation">
+                                <i class="fas fa-user-tag"></i> Designation
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="designation" name="designation" placeholder="e.g., Software Engineer">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group half-width">
+                            <label for="joinDate">
+                                <i class="fas fa-calendar-alt"></i> Joining Date
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="date" id="joinDate" name="joinDate">
+                                <i class="fas fa-calendar-check validation-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="workLocation">
+                            <i class="fas fa-map-pin"></i> Work Location
+                        </label>
+                        <div class="select-with-icon">
+                            <select id="workLocation" name="workLocation">
+                                <option value="" selected>Select work location</option>
+                                <option value="headquarters">Headquarters</option>
+                                <option value="branch1">Branch Office 1</option>
+                                <option value="branch2">Branch Office 2</option>
+                                <option value="remote">Remote</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Emergency Contact Section -->
+                <fieldset class="form-section">
+                    <legend><i class="fas fa-first-aid"></i> Emergency Contact</legend>
+                    
+                    <div class="form-row">
+                        <div class="form-group half-width">
+                            <label for="emergencyName">
+                                <i class="fas fa-user-friends"></i> Contact Name
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="text" id="emergencyName" name="emergencyName" placeholder="Emergency contact person">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group half-width">
+                            <label for="emergencyPhone">
+                                <i class="fas fa-phone-alt"></i> Contact Number
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="Emergency phone number">
+                                <i class="fas fa-check-circle validation-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="emergencyRelation">
+                            <i class="fas fa-handshake"></i> Relationship
+                        </label>
+                        <div class="select-with-icon">
+                            <select id="emergencyRelation" name="emergencyRelation">
+                                <option value="" selected>Select relationship</option>
+                                <option value="spouse">Spouse</option>
+                                <option value="parent">Parent</option>
+                                <option value="sibling">Sibling</option>
+                                <option value="child">Child</option>
+                                <option value="friend">Friend</option>
+                                <option value="relative">Relative</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Terms and Submit Section -->
+                <div class="form-section terms-section">
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" name="terms" required>
+                            <label for="terms">
+                                I hereby declare that the information provided above is true and correct to the best of my knowledge. I understand that any false information may result in disciplinary action.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="privacy" name="privacy" required>
+                            <label for="privacy">
+                                I agree to the <a href="#" class="privacy-link">Privacy Policy</a> and authorize the organization to collect and use my personal information for official purposes.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset Form
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Registration
+                        </button>
+                    </div>
+
+                    <div class="form-footer">
+                        <p><span class="required">*</span> indicates required fields</p>
+                        <p class="support-text">Need help? Contact HR Department at <a href="mailto:hr@organization.com">hr@organization.com</a> or call <a href="tel:+18005551234">1-800-555-1234</a></p>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <footer class="page-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> About This Form</h3>
+                    <p>This employee registration form helps our organization maintain accurate employee records for payroll, benefits, and emergency contact purposes.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-shield-alt"></i> Data Security</h3>
+                    <p>All submitted information is encrypted and stored securely in compliance with data protection regulations.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3><i class="fas fa-clock"></i> Processing Time</h3>
+                    <p>Registration processing typically takes 2-3 business days. You will receive confirmation via email.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Organization Name. All Rights Reserved. | Employee Registration System v2.1</p>
+            </div>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-content">
+            <i class="fas fa-check-circle"></i>
+            <span>Form submitted successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('employeeForm');
+            const resetBtn = document.getElementById('resetBtn');
+            const notification = document.getElementById('notification');
+            
+            // Real-time validation indicators
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    const validationIcon = this.parentElement.querySelector('.validation-icon');
+                    if (validationIcon && this.value.trim() !== '') {
+                        if (this.checkValidity()) {
+                            validationIcon.style.color = '#2ecc71';
+                            validationIcon.className = 'fas fa-check-circle validation-icon';
+                        } else {
+                            validationIcon.style.color = '#e74c3c';
+                            validationIcon.className = 'fas fa-exclamation-circle validation-icon';
+                        }
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    const validationIcon = this.parentElement.querySelector('.validation-icon');
+                    if (validationIcon) {
+                        if (this.checkValidity()) {
+                            validationIcon.style.color = '#2ecc71';
+                            validationIcon.className = 'fas fa-check-circle validation-icon';
+                        } else {
+                            validationIcon.style.color = '#e74c3c';
+                            validationIcon.className = 'fas fa-exclamation-circle validation-icon';
+                        }
+                    }
+                });
+            });
+            
+            // Reset button functionality
+            resetBtn.addEventListener('click', function() {
+                if (confirm('Are you sure you want to reset the form? All entered data will be lost.')) {
+                    form.reset();
+                    const validationIcons = document.querySelectorAll('.validation-icon');
+                    validationIcons.forEach(icon => {
+                        icon.style.color = '#bdc3c7';
+                        icon.className = 'fas fa-check-circle validation-icon';
+                    });
+                }
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Check form validity
+                if (!form.checkValidity()) {
+                    // Highlight invalid fields
+                    const invalidFields = form.querySelectorAll(':invalid');
+                    invalidFields.forEach(field => {
+                        field.style.borderColor = '#e74c3c';
+                        field.style.backgroundColor = '#ffe6e6';
+                        
+                        // Scroll to first invalid field
+                        if (field === invalidFields[0]) {
+                            field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            field.focus();
+                        }
+                    });
+                    
+                    alert('Please fill in all required fields correctly before submitting.');
+                    return;
+                }
+                
+                // Show success notification
+                notification.classList.add('show');
+                
+                // In a real application, you would send data to server here
+                console.log('Form submitted with data:', {
+                    employerName: document.getElementById('employerName').value,
+                    employeeId: document.getElementById('employeeId').value,
+                    mobileNumber: document.getElementById('mobileNumber').value,
+                    address: document.getElementById('address').value,
+                    city: document.getElementById('city').value,
+                    zipCode: document.getElementById('zipCode').value,
+                    department: document.getElementById('department').value,
+                    designation: document.getElementById('designation').value,
+                    joinDate: document.getElementById('joinDate').value,
+                    workLocation: document.getElementById('workLocation').value,
+                    emergencyName: document.getElementById('emergencyName').value,
+                    emergencyPhone: document.getElementById('emergencyPhone').value,
+                    emergencyRelation: document.getElementById('emergencyRelation').value
+                });
+                
+                // Hide notification after 5 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+                
+                // Reset form after successful submission
+                setTimeout(() => {
+                    form.reset();
+                    const validationIcons = document.querySelectorAll('.validation-icon');
+                    validationIcons.forEach(icon => {
+                        icon.style.color = '#bdc3c7';
+                    });
+                }, 1000);
+            });
+            
+            // Mobile number formatting
+            const mobileInput = document.getElementById('mobileNumber');
+            mobileInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, '');
+                if (value.length > 10) value = value.substring(0, 10);
+                this.value = value;
+            });
+            
+            // ZIP code formatting
+            const zipInput = document.getElementById('zipCode');
+            zipInput.addEventListener('input', function() {
+                let value = this.value.replace(/\D/g, '');
+                if (value.length > 5) value = value.substring(0, 5);
+                this.value = value;
+            });
+            
+            // Set today as max date for joining date
+            const joinDateInput = document.getElementById('joinDate');
+            const today = new Date().toISOString().split('T')[0];
+            joinDateInput.max = today;
+            
+            // Initialize validation icons
+            const validationIcons = document.querySelectorAll('.validation-icon');
+            validationIcons.forEach(icon => {
+                icon.style.color = '#bdc3c7';
+            });
+        });
+    </script>
+</body>
+</html>

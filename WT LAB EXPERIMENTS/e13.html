@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CSS Demo</title>
+    
+    <!-- Internal CSS Styles -->
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        
+        /* Layout container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Header styles */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        /* Section styles */
+        section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 10px;
+        }
+        
+        /* Footer styles */
+        footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        /* CSS Method boxes */
+        .css-method {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .method-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CSS Styling Methods</h1>
+            <p class="subtitle">Demonstrating Inline, Internal & External CSS</p>
+        </header>
+        
+        <main>
+            <!-- Section 1: Using Internal CSS -->
+            <section style="background-color: #e8f4f8;">
+                <h2>Internal CSS</h2>
+                <p>This section uses <strong>internal CSS</strong> defined in the &lt;style&gt; tag.</p>
+                <div class="css-method" style="background-color: #d1ecf1; border-left: 4px solid #0c5460;">
+                    <span class="method-title">Internal CSS Example:</span>
+                    <p>All styles for this page's layout, typography, and base elements are defined in the internal style sheet.</p>
+                    <p>Notice the consistent font, spacing, and colors across elements.</p>
+                </div>
+            </section>
+            
+            <!-- Section 2: Using Inline CSS -->
+            <section>
+                <h2 style="color: #155724;">Inline CSS</h2>
+                <p style="font-style: italic; color: #555;">This paragraph uses inline styles for italic text and color.</p>
+                
+                <!-- Example 1: Text styling with inline CSS -->
+                <div style="
+                    background-color: #d4edda; 
+                    border: 1px solid #c3e6cb; 
+                    color: #155724; 
+                    padding: 15px; 
+                    border-radius: 5px; 
+                    margin-bottom: 15px;
+                ">
+                    <span style="font-weight: bold; display: block; margin-bottom: 5px;">Inline CSS Example 1:</span>
+                    <p>This box is styled entirely with inline CSS attributes in the HTML tag itself.</p>
+                </div>
+                
+                <!-- Example 2: Button with inline CSS -->
+                <div style="text-align: center; margin: 20px 0;">
+                    <button style="
+                        background-color: #007bff;
+                        color: white;
+                        border: none;
+                        padding: 12px 24px;
+                        border-radius: 5px;
+                        font-size: 16px;
+                        cursor: pointer;
+                        transition: background-color 0.3s;
+                    " onmouseover="this.style.backgroundColor='#0056b3'" 
+                    onmouseout="this.style.backgroundColor='#007bff'">
+                        Hover over me!
+                    </button>
+                    <p style="font-size: 0.9rem; margin-top: 10px; color: #666;">This button uses inline CSS with hover effects via JavaScript</p>
+                </div>
+            </section>
+            
+            <!-- Section 3: Comparison -->
+            <section style="background-color: #f8f9fa; border: 1px solid #ddd;">
+                <h2>CSS Method Comparison</h2>
+                
+                <!-- Table with inline styling -->
+                <div style="overflow-x: auto;">
+                    <table style="
+                        width: 100%;
+                        border-collapse: collapse;
+                        margin-top: 15px;
+                    ">
+                        <thead>
+                            <tr style="background-color: #4a6fa5; color: white;">
+                                <th style="padding: 12px; text-align: left;">Method</th>
+                                <th style="padding: 12px; text-align: left;">Usage</th>
+                                <th style="padding: 12px; text-align: left;">Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;"><strong>Inline CSS</strong></td>
+                                <td style="padding: 10px;">Style attribute in HTML tags</td>
+                                <td style="padding: 10px;"><code>&lt;p style="color: red;"&gt;</code></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;"><strong>Internal CSS</strong></td>
+                                <td style="padding: 10px;">&lt;style&gt; tag in head</td>
+                                <td style="padding: 10px;"><code>&lt;style&gt; p { color: red; } &lt;/style&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 10px;"><strong>External CSS</strong></td>
+                                <td style="padding: 10px;">Separate .css file</td>
+                                <td style="padding: 10px;"><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Color boxes with inline styles -->
+                <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+                    <div style="
+                        flex: 1;
+                        min-width: 120px;
+                        padding: 15px;
+                        text-align: center;
+                        color: white;
+                        border-radius: 5px;
+                        background-color: #dc3545;
+                    ">
+                        Red Box
+                    </div>
+                    <div style="
+                        flex: 1;
+                        min-width: 120px;
+                        padding: 15px;
+                        text-align: center;
+                        color: white;
+                        border-radius: 5px;
+                        background-color: #28a745;
+                    ">
+                        Green Box
+                    </div>
+                    <div style="
+                        flex: 1;
+                        min-width: 120px;
+                        padding: 15px;
+                        text-align: center;
+                        color: white;
+                        border-radius: 5px;
+                        background-color: #ffc107;
+                    ">
+                        Yellow Box
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section 4: Best Practices -->
+            <section>
+                <h2 style="color: #856404;">Best Practices</h2>
+                
+                <div style="
+                    background-color: #fff3cd;
+                    border: 1px solid #ffeaa7;
+                    color: #856404;
+                    padding: 15px;
+                    border-radius: 5px;
+                ">
+                    <p><strong>When to use each method:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li style="margin-bottom: 8px;">
+                            <strong>Inline CSS:</strong> Quick testing, one-off styles, or dynamic styles via JavaScript
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>Internal CSS:</strong> Small projects, single-page websites, or quick prototypes
+                        </li>
+                        <li style="margin-bottom: 8px;">
+                            <strong>External CSS:</strong> Most projects - promotes reusability and separation of concerns
+                        </li>
+                    </ul>
+                </div>
+                
+                <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                    <em>Note: This page combines both inline and internal CSS to demonstrate their usage.</em>
+                </p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Simple CSS Demo Page | Internal & Inline CSS Examples</p>
+            <p style="margin-top: 5px;">All code contained in a single HTML file</p>
+        </footer>
+    </div>
+</body>
+</html>

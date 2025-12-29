@@ -1,0 +1,765 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN">
+<html>
+<head>
+    <title>Colorful Frameset with Images</title>
+</head>
+
+<frameset rows="120,*,100" cols="*" border="8" bordercolor="#FF6B8B">
+    <!-- Header Frame -->
+    <frame name="header" src="about:blank" scrolling="no" noresize>
+    
+    <frameset cols="250,*">
+        <!-- Navigation Frame -->
+        <frame name="nav" src="about:blank" scrolling="yes">
+        
+        <!-- Content Frame -->
+        <frame name="content" src="about:blank" scrolling="yes">
+    </frameset>
+    
+    <!-- Footer Frame -->
+    <frame name="footer" src="about:blank" scrolling="no" noresize>
+</frameset>
+
+<script>
+// ========== HEADER CONTENT ==========
+const headerContent = `
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(45deg, #FF6B8B, #FF8E53, #4ECDC4, #45B7D1);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        font-family: 'Arial Rounded MT Bold', Arial, sans-serif;
+    }
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    .header-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px 30px;
+        height: 90px;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .logo-img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        background: url('https://images.unsplash.com/photo-1554080353-a576cf803bda?w=150&h=150&fit=crop') center/cover;
+    }
+    .logo-text h1 {
+        margin: 0;
+        color: white;
+        font-size: 28px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .logo-text p {
+        margin: 5px 0 0;
+        color: rgba(255,255,255,0.9);
+        font-size: 14px;
+    }
+    .weather {
+        background: rgba(255,255,255,0.2);
+        padding: 10px 20px;
+        border-radius: 50px;
+        color: white;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255,255,255,0.3);
+    }
+    .weather-icon {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+</style>
+</head>
+<body>
+    <div class="header-container">
+        <div class="logo">
+            <div class="logo-img"></div>
+            <div class="logo-text">
+                <h1>🌈 Colorful Frameset</h1>
+                <p>Interactive Web Page with Images</p>
+            </div>
+        </div>
+        <div class="weather">
+            <div class="weather-icon">☀️</div>
+            <div id="datetime">Loading...</div>
+        </div>
+    </div>
+    
+    <script>
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('en-US', options);
+            const timeStr = now.toLocaleTimeString();
+            document.getElementById('datetime').innerHTML = \`\${dateStr}<br>\${timeStr}\`;
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+    <\/script>
+</body>
+</html>`;
+
+// ========== NAVIGATION CONTENT ==========
+const navContent = `
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #667eea, #764ba2);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: white;
+        height: 100%;
+        overflow-y: auto;
+    }
+    .nav-container {
+        padding: 20px;
+    }
+    .nav-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+    .nav-title h2 {
+        margin: 0;
+        color: white;
+    }
+    .nav-section {
+        background: rgba(255,255,255,0.1);
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 20px;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-section h3 {
+        margin-top: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .nav-button {
+        width: 100%;
+        padding: 12px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.3s ease;
+    }
+    .nav-button:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateX(5px);
+    }
+    .image-gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    .gallery-img {
+        width: 100%;
+        height: 60px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 2px solid rgba(255,255,255,0.3);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    .gallery-img:hover {
+        transform: scale(1.05);
+    }
+</style>
+</head>
+<body>
+    <div class="nav-container">
+        <div class="nav-title">
+            <div style="font-size: 24px;">🎨</div>
+            <h2>Navigation Panel</h2>
+        </div>
+        
+        <div class="nav-section">
+            <h3>📁 Pages</h3>
+            <button class="nav-button" onclick="loadPage('home')">
+                <span>🏠</span> Home
+            </button>
+            <button class="nav-button" onclick="loadPage('gallery')">
+                <span>🖼️</span> Image Gallery
+            </button>
+            <button class="nav-button" onclick="loadPage('colors')">
+                <span>🎨</span> Color Playground
+            </button>
+            <button class="nav-button" onclick="loadPage('about')">
+                <span>📖</span> About Frames
+            </button>
+        </div>
+        
+        <div class="nav-section">
+            <h3>✨ Effects</h3>
+            <button class="nav-button" onclick="changeHeaderGradient()">
+                <span>🌈</span> Change Header Colors
+            </button>
+            <button class="nav-button" onclick="changeContentTheme()">
+                <span>🎭</span> Change Theme
+            </button>
+            <button class="nav-button" onclick="showConfetti()">
+                <span>🎉</span> Show Confetti
+            </button>
+            <button class="nav-button" onclick="animateFrames()">
+                <span>🌀</span> Animate Frames
+            </button>
+        </div>
+        
+        <div class="nav-section">
+            <h3>🖼️ Quick Images</h3>
+            <div class="image-gallery">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=150&h=150&fit=crop" 
+                     onclick="showImageInContent('Nature Image', 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&h=400&fit=crop')">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=150&h=150&fit=crop" 
+                     onclick="showImageInContent('Mountain View', 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=400&fit=crop')">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1518834103327-8ca0c85634f4?w=150&h=150&fit=crop" 
+                     onclick="showImageInContent('Ocean Waves', 'https://images.unsplash.com/photo-1518834103327-8ca0c85634f4?w=600&h=400&fit=crop')">
+                <img class="gallery-img" src="https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=150&h=150&fit=crop" 
+                     onclick="showImageInContent('Forest Path', 'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=600&h=400&fit=crop')">
+            </div>
+        </div>
+        
+        <div class="nav-section">
+            <h3>🎵 Music</h3>
+            <button class="nav-button" onclick="playSound('click')">
+                <span>🔊</span> Play Click Sound
+            </button>
+            <button class="nav-button" onclick="toggleMusic()">
+                <span id="musicIcon">🎵</span> <span id="musicText">Play Background Music</span>
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        function loadPage(page) {
+            parent.frames['content'].location.hash = page;
+        }
+        
+        function changeHeaderGradient() {
+            const gradients = [
+                'linear-gradient(45deg, #FF6B8B, #FF8E53, #4ECDC4, #45B7D1)',
+                'linear-gradient(45deg, #8A2387, #F27121, #E94057, #3A1C71)',
+                'linear-gradient(45deg, #00DBDE, #FC00FF, #00DBDE, #FC00FF)',
+                'linear-gradient(45deg, #FDC830, #F37335, #FDC830, #F37335)',
+                'linear-gradient(45deg, #2193b0, #6dd5ed, #2193b0, #6dd5ed)'
+            ];
+            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+            parent.frames['header'].document.body.style.background = randomGradient;
+        }
+        
+        function changeContentTheme() {
+            const themes = [
+                {bg: '#2C3E50', color: '#ECF0F1'},
+                {bg: '#1A1A2E', color: '#E94560'},
+                {bg: '#1E5128', color: '#D8E9A8'},
+                {bg: '#1A1A1A', color: '#FFD523'},
+                {bg: '#16213E', color: '#0F3460'}
+            ];
+            const theme = themes[Math.floor(Math.random() * themes.length)];
+            parent.frames['content'].document.body.style.backgroundColor = theme.bg;
+            parent.frames['content'].document.body.style.color = theme.color;
+        }
+        
+        function showConfetti() {
+            alert('🎉 Confetti Effect! (In a real app, this would show animated confetti)');
+        }
+        
+        function animateFrames() {
+            const frames = parent.document.getElementsByTagName('frameset')[0];
+            frames.style.borderColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            frames.style.borderWidth = '10px';
+            setTimeout(() => {
+                frames.style.borderWidth = '8px';
+            }, 500);
+        }
+        
+        function showImageInContent(title, url) {
+            const content = \`
+                <div style="text-align:center; padding:20px;">
+                    <h2>\${title}</h2>
+                    <img src="\${url}" style="max-width:100%; border-radius:15px; box-shadow:0 10px 20px rgba(0,0,0,0.3); margin:20px 0;">
+                    <p>Beautiful image loaded from Unsplash</p>
+                </div>
+            \`;
+            parent.frames['content'].document.body.innerHTML = content;
+        }
+        
+        function playSound(type) {
+            // In a real app, this would play audio
+            alert('🔊 Sound played!');
+        }
+        
+        let musicPlaying = false;
+        function toggleMusic() {
+            musicPlaying = !musicPlaying;
+            document.getElementById('musicIcon').textContent = musicPlaying ? '🎵' : '🔇';
+            document.getElementById('musicText').textContent = musicPlaying ? 'Stop Music' : 'Play Background Music';
+            alert(musicPlaying ? '🎶 Music started!' : '🔇 Music stopped');
+        }
+    <\/script>
+</body>
+</html>`;
+
+// ========== CONTENT FRAME CONTENT ==========
+const contentContent = `
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        min-height: 100%;
+        transition: all 0.5s ease;
+    }
+    .content-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    .welcome-section {
+        text-align: center;
+        padding: 40px 20px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        margin-bottom: 30px;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .welcome-section h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+        background: linear-gradient(45deg, #FFD166, #06D6A0, #118AB2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+    }
+    .feature-card {
+        background: rgba(255,255,255,0.15);
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255,255,255,0.2);
+        transition: transform 0.3s ease;
+    }
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+    .feature-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+    .image-display {
+        margin: 30px 0;
+        text-align: center;
+    }
+    .main-image {
+        width: 100%;
+        max-width: 600px;
+        border-radius: 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        margin: 20px auto;
+        display: block;
+    }
+    .color-palette {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .color-box {
+        width: 60px;
+        height: 60px;
+        border-radius: 10px;
+        cursor: pointer;
+        border: 3px solid white;
+        transition: transform 0.2s;
+    }
+    .color-box:hover {
+        transform: scale(1.1);
+    }
+</style>
+</head>
+<body>
+    <div class="content-container">
+        <div class="welcome-section">
+            <h1>Welcome to Colorful Frameset!</h1>
+            <p style="font-size: 18px; opacity: 0.9;">Explore this interactive multi-frame webpage with images and colors</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🖼️</div>
+                <h3>Image Gallery</h3>
+                <p>Click thumbnails in the navigation to view beautiful images</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Color Effects</h3>
+                <p>Change colors and gradients dynamically across frames</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Interactive</h3>
+                <p>All frames can communicate with each other via JavaScript</p>
+            </div>
+        </div>
+        
+        <div class="image-display">
+            <h2>Featured Image</h2>
+            <img class="main-image" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=500&fit=crop" 
+                 alt="Beautiful landscape">
+            <p>Stunning mountain landscape from Unsplash</p>
+        </div>
+        
+        <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; margin-top: 30px;">
+            <h2>🌈 Color Palette</h2>
+            <p>Click any color to change the background of this frame:</p>
+            <div class="color-palette">
+                <div class="color-box" style="background: #FF6B8B;" onclick="changeBgColor('#FF6B8B')"></div>
+                <div class="color-box" style="background: #4ECDC4;" onclick="changeBgColor('#4ECDC4')"></div>
+                <div class="color-box" style="background: #FFD166;" onclick="changeBgColor('#FFD166')"></div>
+                <div class="color-box" style="background: #06D6A0;" onclick="changeBgColor('#06D6A0')"></div>
+                <div class="color-box" style="background: #118AB2;" onclick="changeBgColor('#118AB2')"></div>
+                <div class="color-box" style="background: #EF476F;" onclick="changeBgColor('#EF476F')"></div>
+                <div class="color-box" style="background: #9B5DE5;" onclick="changeBgColor('#9B5DE5')"></div>
+                <div class="color-box" style="background: #00BBF9;" onclick="changeBgColor('#00BBF9')"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Handle hash changes for navigation
+        window.onhashchange = function() {
+            const hash = location.hash.substring(1);
+            updateContent(hash);
+        };
+        
+        function updateContent(page) {
+            const container = document.querySelector('.content-container');
+            let content = '';
+            
+            if (page === 'home') {
+                content = \`
+                    <div class="welcome-section">
+                        <h1>🏠 Home Page</h1>
+                        <p>Welcome back to the home page!</p>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🌟</div>
+                            <h3>Welcome Home</h3>
+                            <p>This is your starting point for exploring the frameset</p>
+                        </div>
+                    </div>
+                    <img class="main-image" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=400&fit=crop">
+                \`;
+            } else if (page === 'gallery') {
+                content = \`
+                    <div class="welcome-section">
+                        <h1>🖼️ Image Gallery</h1>
+                        <p>Beautiful images from around the world</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin: 30px 0;">
+                        \${['https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&h=300&fit=crop',
+                           'https://images.unsplash.com/photo-1518834103327-8ca0c85634f4?w=400&h=300&fit=crop',
+                           'https://images.unsplash.com/photo-1465146344425-f00d5f5c8f07?w=400&h=300&fit=crop',
+                           'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop'].map(img => 
+                            \`<img src="\${img}" style="width:100%; height:200px; object-fit:cover; border-radius:15px; cursor:pointer;" 
+                                  onclick="this.style.transform='scale(1.05)'">\`
+                        ).join('')}
+                    </div>
+                \`;
+            } else if (page === 'colors') {
+                content = \`
+                    <div class="welcome-section">
+                        <h1>🎨 Color Playground</h1>
+                        <p>Experiment with different color combinations</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px;">
+                        <h3>Try these color buttons:</h3>
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin: 20px 0;">
+                            \${['#FF6B8B', '#4ECDC4', '#FFD166', '#06D6A0', '#9B5DE5'].map(color => 
+                                \`<button onclick="document.body.style.background='\${color}'" 
+                                        style="padding:15px 25px; background:\${color}; color:white; border:none; border-radius:10px; cursor:pointer;">
+                                    Apply Color
+                                </button>\`
+                            ).join('')}
+                        </div>
+                        <button onclick="document.body.style.background='linear-gradient(45deg, #667eea, #764ba2)'" 
+                                style="padding:15px 30px; background:white; color:#764ba2; border:none; border-radius:10px; cursor:pointer; font-weight:bold;">
+                            Reset Gradient
+                        </button>
+                    </div>
+                \`;
+            } else if (page === 'about') {
+                content = \`
+                    <div class="welcome-section">
+                        <h1>📖 About Frameset</h1>
+                        <p>Learn about this HTML feature</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px;">
+                        <h3>What is Frameset?</h3>
+                        <p>The &lt;frameset&gt; tag divides the browser window into multiple sections (frames), each displaying a separate HTML document.</p>
+                        
+                        <h3 style="margin-top:25px;">Features shown here:</h3>
+                        <ul style="line-height: 2;">
+                            <li>• Colorful gradient backgrounds</li>
+                            <li>• Image galleries with Unsplash photos</li>
+                            <li>• Interactive color picker</li>
+                            <li>• Frame-to-frame communication</li>
+                            <li>• Dynamic content loading</li>
+                            <li>• Smooth animations and transitions</li>
+                        </ul>
+                        
+                        <img class="main-image" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=400&fit=crop" 
+                             style="margin-top:30px;">
+                    </div>
+                \`;
+            }
+            
+            if (content) {
+                container.innerHTML = content;
+            }
+        }
+        
+        function changeBgColor(color) {
+            document.body.style.background = color;
+        }
+        
+        // Initial content
+        updateContent('home');
+    <\/script>
+</body>
+</html>`;
+
+// ========== FOOTER CONTENT ==========
+const footerContent = `
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to right, #1A1A2E, #16213E);
+        color: white;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+        height: 100%;
+    }
+    .footer-left, .footer-center, .footer-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .social-icons {
+        display: flex;
+        gap: 15px;
+    }
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+    .social-icon:hover {
+        transform: scale(1.2);
+    }
+    .stats {
+        display: flex;
+        gap: 20px;
+    }
+    .stat-item {
+        text-align: center;
+        padding: 5px 15px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+    }
+    .control-button {
+        padding: 8px 20px;
+        background: rgba(255,255,255,0.15);
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+    .control-button:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-2px);
+    }
+    .frame-counter {
+        padding: 8px 15px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 20px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+    <div class="footer-container">
+        <div class="footer-left">
+            <div class="social-icons">
+                <div class="social-icon" style="background: #4267B2;" onclick="alert('Facebook clicked!')">f</div>
+                <div class="social-icon" style="background: #1DA1F2;" onclick="alert('Twitter clicked!')">🐦</div>
+                <div class="social-icon" style="background: #E1306C;" onclick="alert('Instagram clicked!')">📷</div>
+                <div class="social-icon" style="background: #333;" onclick="alert('GitHub clicked!')">💻</div>
+            </div>
+        </div>
+        
+        <div class="footer-center">
+            <div class="stats">
+                <div class="stat-item">
+                    <div style="font-size: 12px; opacity: 0.8;">Frames</div>
+                    <div style="font-size: 18px; font-weight: bold;" id="frameCount">4</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 12px; opacity: 0.8;">Images</div>
+                    <div style="font-size: 18px; font-weight: bold;">8+</div>
+                </div>
+                <div class="stat-item">
+                    <div style="font-size: 12px; opacity: 0.8;">Colors</div>
+                    <div style="font-size: 18px; font-weight: bold;">12+</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-right">
+            <button class="control-button" onclick="parent.location.reload()">
+                <span>🔄</span> Reload All
+            </button>
+            <button class="control-button" onclick="takeScreenshot()">
+                <span>📸</span> Screenshot
+            </button>
+            <div class="frame-counter" id="footerInfo">
+                Frameset Active
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Update frame counter
+        try {
+            document.getElementById('frameCount').textContent = parent.frames.length;
+        } catch(e) {
+            document.getElementById('frameCount').textContent = '4';
+        }
+        
+        // Update time in footer
+        function updateFooterInfo() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            document.getElementById('footerInfo').innerHTML = \`\${timeString} • Frameset\`;
+        }
+        setInterval(updateFooterInfo, 60000);
+        updateFooterInfo();
+        
+        function takeScreenshot() {
+            alert('📸 Screenshot taken! (In a real app, this would capture the page)');
+        }
+    <\/script>
+</body>
+</html>`;
+
+// ========== LOAD ALL FRAMES ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to write content to a frame
+    function writeToFrame(frameName, content) {
+        try {
+            const frame = window.frames[frameName];
+            if (frame) {
+                const doc = frame.document;
+                doc.open();
+                doc.write(content);
+                doc.close();
+            }
+        } catch(e) {
+            console.log('Error loading frame:', frameName, e);
+        }
+    }
+    
+    // Load content into each frame
+    writeToFrame('header', headerContent);
+    writeToFrame('nav', navContent);
+    writeToFrame('content', contentContent);
+    writeToFrame('footer', footerContent);
+});
+</script>
+
+<noframes>
+<body style="font-family: Arial; padding: 40px; text-align: center; background: linear-gradient(45deg, #FF6B8B, #FF8E53); color: white;">
+    <h1 style="font-size: 48px;">🎨 Colorful Frameset Page</h1>
+    <div style="background: rgba(255,255,255,0.2); padding: 30px; border-radius: 20px; max-width: 600px; margin: 30px auto; backdrop-filter: blur(10px);">
+        <h2>Your browser doesn't support frames</h2>
+        <p>This page uses colorful frames with images and interactive features.</p>
+        <p>Please enable frames or use a different browser to view this page.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 30px 0;">
+            <div style="background: #4ECDC4; padding: 20px; border-radius: 15px;">
+                <h3>🌈 Colors</h3>
+                <p>Vibrant gradients and color schemes</p>
+            </div>
+            <div style="background: #FFD166; padding: 20px; border-radius: 15px;">
+                <h3>🖼️ Images</h3>
+                <p>Beautiful photos from Unsplash</p>
+            </div>
+        </div>
+    </div>
+</body>
+</noframes>
+</html>

@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Animated GIF Background Container */
+.background-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    
+    /* GIF Background Properties */
+    background-image: url('https://media.giphy.com/media/xT0GqH01ZyKwd3aT3G/giphy.gif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    
+    /* Initial Properties */
+    opacity: 0.7;
+    transition: all 0.5s ease;
+    
+    /* Animation */
+    animation: pulse 3s infinite alternate;
+}
+
+/* Content Container */
+.content {
+    position: relative;
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+}
+
+/* Controls Section */
+.controls {
+    background-color: rgba(240, 240, 240, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+    padding: 10px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.control-group label {
+    font-weight: bold;
+    color: #333;
+    min-width: 120px;
+    text-align: left;
+}
+
+input[type="range"] {
+    flex-grow: 1;
+    margin: 0 15px;
+    height: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.control-group span {
+    font-weight: bold;
+    color: #667eea;
+    min-width: 60px;
+    text-align: right;
+}
+
+/* Button */
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Information Section */
+.info {
+    text-align: left;
+    margin-top: 25px;
+}
+
+h3 {
+    color: #444;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style-position: inside;
+    margin-bottom: 20px;
+}
+
+li {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.css-example {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Animation for GIF */
+@keyframes pulse {
+    0% {
+        filter: brightness(1) contrast(1);
+    }
+    100% {
+        filter: brightness(1.2) contrast(1.1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .content {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .control-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .control-group label {
+        margin-bottom: 8px;
+    }
+    
+    input[type="range"] {
+        margin: 10px 0;
+    }
+    
+    .control-group span {
+        text-align: left;
+        margin-top: 8px;
+    }
+}

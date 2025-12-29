@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background Repeat Demo</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Container for the demo */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header section */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        /* Main page background - repeated pattern */
+        body {
+            background-image: url('https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-repeat: repeat;
+            background-size: 300px 300px;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* Demo sections for different repeat options */
+        .demo-section {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .demo-section:hover {
+            transform: translateY(-5px);
+        }
+        
+        .demo-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .demo-box {
+            height: 200px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .demo-description {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .code-snippet {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 12px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+        
+        /* Different background repeat demos */
+        .repeat-demo {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="15" fill="%234a6fa5" opacity="0.7"/></svg>');
+        }
+        
+        #repeat-box {
+            background-repeat: repeat;
+        }
+        
+        #repeat-x-box {
+            background-repeat: repeat-x;
+        }
+        
+        #repeat-y-box {
+            background-repeat: repeat-y;
+        }
+        
+        #no-repeat-box {
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 100px 100px;
+        }
+        
+        #space-box {
+            background-repeat: space;
+            background-size: 60px 60px;
+        }
+        
+        #round-box {
+            background-repeat: round;
+            background-size: 60px 60px;
+        }
+        
+        /* Real image example */
+        .image-demo {
+            background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80');
+            background-size: 150px 150px;
+        }
+        
+        #image-repeat-box {
+            background-repeat: repeat;
+        }
+        
+        #image-no-repeat-box {
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        
+        /* Control panel */
+        .controls {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .control-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .control-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a6fa5;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #166088;
+            transform: translateY(-2px);
+        }
+        
+        .btn-active {
+            background-color: #2ecc71;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            color: white;
+            background-color: rgba(44, 62, 80, 0.9);
+            border-radius: 10px;
+        }
+        
+        /* Info box */
+        .info-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+        
+        .info-box h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .demo-box {
+                height: 180px;
+            }
+            
+            .control-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Background Repeat Demo</h1>
+            <p class="subtitle">CSS background-repeat property examples</p>
+        </header>
+        
+        <div class="info-box">
+            <h3>Understanding background-repeat</h3>
+            <p>The <strong>background-repeat</strong> CSS property sets how background images are repeated. By default, background images repeat both horizontally and vertically.</p>
+            <p>This entire page has a background image that repeats both horizontally and vertically (background-repeat: repeat).</p>
+        </div>
+        
+        <!-- Demo 1: Basic repeat options with SVG pattern -->
+        <section class="demo-section">
+            <h2 class="demo-title">1. Basic Repeat Options</h2>
+            <p>Using a simple SVG circle pattern to demonstrate different repeat values:</p>
+            
+            <div class="code-snippet">background-image: url('circle-pattern.svg');</div>
+            
+            <div class="demo-box repeat-demo" id="repeat-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: repeat;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>repeat:</strong> The background image is repeated both vertically and horizontally. This is the default value.
+            </div>
+            
+            <div class="demo-box repeat-demo" id="repeat-x-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: repeat-x;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>repeat-x:</strong> The background image is repeated only horizontally.
+            </div>
+            
+            <div class="demo-box repeat-demo" id="repeat-y-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: repeat-y;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>repeat-y:</strong> The background image is repeated only vertically.
+            </div>
+            
+            <div class="demo-box repeat-demo" id="no-repeat-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: no-repeat;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>no-repeat:</strong> The background image is not repeated. It appears only once.
+            </div>
+        </section>
+        
+        <!-- Demo 2: Space and round options -->
+        <section class="demo-section">
+            <h2 class="demo-title">2. Advanced Repeat Options</h2>
+            <p>CSS3 introduced new values for background-repeat:</p>
+            
+            <div class="demo-box repeat-demo" id="space-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: space;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>space:</strong> The image is repeated as much as possible without clipping. The first and last images are pinned to either side of the element, and whitespace is distributed evenly between the images.
+            </div>
+            
+            <div class="demo-box repeat-demo" id="round-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: round;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>round:</strong> The image is repeated and stretched to fill the space without gaps. The image may be slightly resized to fit exactly.
+            </div>
+        </section>
+        
+        <!-- Demo 3: Real image example -->
+        <section class="demo-section">
+            <h2 class="demo-title">3. With Real Images</h2>
+            <p>Using an actual photograph to demonstrate repeat vs no-repeat:</p>
+            
+            <div class="code-snippet">background-image: url('mountain-image.jpg');</div>
+            
+            <div class="demo-box image-demo" id="image-repeat-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: repeat;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>With repeat:</strong> The image tiles across the entire container. This can create a pattern effect but may not be suitable for all images.
+            </div>
+            
+            <div class="demo-box image-demo" id="image-no-repeat-box">
+                <div style="position: absolute; top: 10px; left: 10px; background: white; padding: 5px; border-radius: 3px; font-weight: bold;">
+                    background-repeat: no-repeat;
+                </div>
+            </div>
+            <div class="demo-description">
+                <strong>With no-repeat:</strong> The image appears only once, centered in the container. This is often used for hero images or backgrounds.
+            </div>
+        </section>
+        
+        <!-- Control panel -->
+        <div class="controls">
+            <h2 class="control-title">Change Page Background Repeat</h2>
+            <p>Try changing how the background image repeats on this entire page:</p>
+            
+            <div class="control-buttons">
+                <button class="btn" id="btnPageRepeat">Repeat (default)</button>
+                <button class="btn" id="btnPageNoRepeat">No Repeat</button>
+                <button class="btn" id="btnPageRepeatX">Repeat X</button>
+                <button class="btn" id="btnPageRepeatY">Repeat Y</button>
+                <button class="btn" id="btnPageOriginal">Reset to Original</button>
+            </div>
+            
+            <div class="demo-description" style="margin-top: 20px;">
+                <p><strong>Current page background CSS:</strong></p>
+                <div class="code-snippet" id="current-css">
+                    background-image: url('pattern.jpg');<br>
+                    background-repeat: repeat;<br>
+                    background-size: 300px 300px;
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Background Repeat Demo | CSS Background Properties</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">All examples in a single HTML file</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get references to buttons
+        const btnPageRepeat = document.getElementById('btnPageRepeat');
+        const btnPageNoRepeat = document.getElementById('btnPageNoRepeat');
+        const btnPageRepeatX = document.getElementById('btnPageRepeatX');
+        const btnPageRepeatY = document.getElementById('btnPageRepeatY');
+        const btnPageOriginal = document.getElementById('btnPageOriginal');
+        const currentCss = document.getElementById('current-css');
+        
+        // Store original background style
+        const originalBackground = {
+            repeat: 'repeat',
+            size: '300px 300px'
+        };
+        
+        // Function to update page background
+        function updatePageBackground(repeatValue, sizeValue = '300px 300px') {
+            document.body.style.backgroundRepeat = repeatValue;
+            document.body.style.backgroundSize = sizeValue;
+            
+            // Update CSS display
+            currentCss.innerHTML = `
+                background-image: url('pattern.jpg');<br>
+                background-repeat: ${repeatValue};<br>
+                background-size: ${sizeValue};
+            `;
+            
+            // Update active button
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.classList.remove('btn-active');
+            });
+            
+            // Highlight active button
+            if (repeatValue === 'repeat') btnPageRepeat.classList.add('btn-active');
+            if (repeatValue === 'no-repeat') btnPageNoRepeat.classList.add('btn-active');
+            if (repeatValue === 'repeat-x') btnPageRepeatX.classList.add('btn-active');
+            if (repeatValue === 'repeat-y') btnPageRepeatY.classList.add('btn-active');
+            if (repeatValue === originalBackground.repeat && sizeValue === originalBackground.size) {
+                btnPageOriginal.classList.add('btn-active');
+            }
+        }
+        
+        // Button event listeners
+        btnPageRepeat.addEventListener('click', () => {
+            updatePageBackground('repeat');
+        });
+        
+        btnPageNoRepeat.addEventListener('click', () => {
+            updatePageBackground('no-repeat', 'cover');
+        });
+        
+        btnPageRepeatX.addEventListener('click', () => {
+            updatePageBackground('repeat-x', '300px auto');
+        });
+        
+        btnPageRepeatY.addEventListener('click', () => {
+            updatePageBackground('repeat-y', 'auto 300px');
+        });
+        
+        btnPageOriginal.addEventListener('click', () => {
+            updatePageBackground(originalBackground.repeat, originalBackground.size);
+        });
+        
+        // Initialize with active button
+        btnPageRepeat.classList.add('btn-active');
+        
+        // Add some interactivity to demo boxes
+        document.querySelectorAll('.demo-box').forEach(box => {
+            box.addEventListener('click', function() {
+                const style = window.getComputedStyle(this);
+                const bgRepeat = style.backgroundRepeat;
+                const bgSize = style.backgroundSize;
+                
+                alert(`This box uses:\nbackground-repeat: ${bgRepeat}\nbackground-size: ${bgSize}`);
+            });
+        });
+    </script>
+</body>
+</html>

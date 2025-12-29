@@ -1,0 +1,561 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>City Central Library System</title>
+    <style type="text/css">
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f1e8;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 140px; /* Space for fixed header */
+        }
+        
+        /* Fixed Header Positioning */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background-color: #2c5e77;
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            padding: 15px 30px;
+        }
+        
+        #library-title {
+            font-size: 2.2em;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        #library-tagline {
+            font-style: italic;
+            color: #e0d6c2;
+        }
+        
+        /* Fixed Navigation Bar Positioning */
+        #main-nav {
+            position: fixed;
+            top: 120px; /* Below header */
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #8b4513;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        #nav-list {
+            list-style-type: none;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #nav-list li {
+            margin: 0 20px;
+        }
+        
+        #nav-list a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        
+        #nav-list a:hover {
+            background-color: #a0522d;
+        }
+        
+        /* Main Content Container */
+        #content-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Absolute positioned quick info box */
+        #quick-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 250px;
+            background-color: #f9f7f3;
+            border: 1px solid #e0d6c2;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+        
+        /* Section positioning */
+        .content-section {
+            position: relative;
+            margin: 25px 0 40px;
+            padding: 20px;
+            background-color: #f9f7f3;
+            border-radius: 5px;
+            border-left: 5px solid #2c5e77;
+            min-height: 200px;
+        }
+        
+        /* First section needs extra top margin due to absolute positioned quick-info */
+        #welcome-section {
+            margin-top: 100px;
+        }
+        
+        /* Fixed sidebar for categories */
+        #categories-sidebar {
+            position: fixed;
+            top: 200px; /* Below header and nav */
+            left: 20px;
+            width: 180px;
+            background-color: #2c5e77;
+            color: white;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        
+        #categories-sidebar h3 {
+            color: #e0d6c2;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            border-bottom: 1px solid #4a7a94;
+            padding-bottom: 5px;
+        }
+        
+        #categories-sidebar ul {
+            list-style-type: none;
+        }
+        
+        #categories-sidebar li {
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+        
+        #categories-sidebar a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        #categories-sidebar a:hover {
+            color: #e0d6c2;
+            text-decoration: underline;
+        }
+        
+        /* Main content area adjusted for sidebar */
+        #main-content {
+            margin-left: 220px; /* Space for fixed sidebar */
+            padding: 10px;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95em;
+        }
+        
+        th {
+            background-color: #2c5e77;
+            color: white;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid #e0d6c2;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f0ede4;
+        }
+        
+        .availability-available {
+            color: #2e8b57;
+            font-weight: bold;
+        }
+        
+        .availability-checkedout {
+            color: #b22222;
+            font-weight: bold;
+        }
+        
+        /* Lists */
+        ul, ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        /* Headings */
+        h2 {
+            color: #2c5e77;
+            border-bottom: 2px solid #e0d6c2;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #8b4513;
+            margin: 15px 0 10px;
+        }
+        
+        /* Fixed footer positioning */
+        #main-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #2c5e77;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.9em;
+            z-index: 1000;
+        }
+        
+        /* Positioned notification badge */
+        #notification-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #b22222;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            text-align: center;
+            line-height: 25px;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        
+        /* Sticky table headers for book catalog */
+        .sticky-table-header {
+            position: sticky;
+            top: 170px; /* Below header and nav */
+            z-index: 50;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            #categories-sidebar {
+                display: none;
+            }
+            
+            #main-content {
+                margin-left: 0;
+            }
+            
+            #quick-info {
+                position: relative;
+                top: 0;
+                right: 0;
+                width: 100%;
+                margin-bottom: 20px;
+            }
+            
+            #welcome-section {
+                margin-top: 20px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding-top: 180px; /* More space for stacked header/nav */
+            }
+            
+            #main-header {
+                height: 140px;
+            }
+            
+            #main-nav {
+                top: 140px;
+                height: 60px;
+            }
+            
+            #nav-list {
+                flex-wrap: wrap;
+                padding: 5px;
+            }
+            
+            #nav-list li {
+                margin: 5px 10px;
+            }
+            
+            .sticky-table-header {
+                top: 200px;
+            }
+        }
+        
+        /* Print styles */
+        @media print {
+            #main-header, #main-nav, #categories-sidebar, #main-footer {
+                position: static;
+            }
+            
+            body {
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Header -->
+    <header id="main-header">
+        <h1 id="library-title">City Central Library System</h1>
+        <p id="library-tagline">Knowledge • Community • Discovery</p>
+    </header>
+    
+    <!-- Fixed Navigation Bar -->
+    <nav id="main-nav">
+        <ul id="nav-list">
+            <li><a href="#catalog">Book Catalog</a></li>
+            <li><a href="#borrowers">Borrower Information</a></li>
+            <li><a href="#services">Library Services</a></li>
+            <li><a href="#hours">Library Hours</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Fixed Categories Sidebar -->
+    <aside id="categories-sidebar">
+        <h3>Book Categories</h3>
+        <ul>
+            <li><a href="#fiction">Fiction</a></li>
+            <li><a href="#mystery">Mystery &amp; Thriller</a></li>
+            <li><a href="#scifi">Science Fiction</a></li>
+            <li><a href="#biography">Biography</a></li>
+            <li><a href="#history">History</a></li>
+            <li><a href="#science">Science</a></li>
+            <li><a href="#children">Children's Books</a></li>
+            <li><a href="#reference">Reference</a></li>
+        </ul>
+        
+        <h3>Quick Stats</h3>
+        <ul>
+            <li>Books: 45,682</li>
+            <li>e-Books: 12,450</li>
+            <li>Active Members: 3,245</li>
+        </ul>
+    </aside>
+    
+    <!-- Main Content Container -->
+    <div id="content-container">
+        <!-- Absolute positioned quick info box -->
+        <div id="quick-info">
+            <h3>Quick Info</h3>
+            <p><strong>Today's Hours:</strong> 9:00 AM - 9:00 PM</p>
+            <p><strong>Open Now:</strong> Yes</p>
+            <p><strong>Next Event:</strong> Author Reading - Today at 6 PM</p>
+            <div id="notification-badge">3</div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div id="main-content">
+            <!-- Welcome Section -->
+            <section id="welcome-section" class="content-section">
+                <h2>Welcome to City Central Library</h2>
+                <p>Our library system provides access to over 50,000 physical books, 12,000 e-books, and numerous digital resources. Whether you're researching, studying, or looking for your next great read, we have something for everyone.</p>
+                
+                <h3>Featured New Arrivals</h3>
+                <ul>
+                    <li><strong>"The Last Checkout"</strong> by Maria Chen (Mystery)</li>
+                    <li><strong>"Digital Archives"</strong> by Dr. Robert Kim (Technology)</li>
+                    <li><strong>"Worlds Beyond"</strong> by Jamal Williams (Science Fiction)</li>
+                </ul>
+            </section>
+            
+            <!-- Book Catalog Section -->
+            <section id="catalog" class="content-section">
+                <h2>Book Catalog</h2>
+                <p>Browse our current selection of available books. Hover over any row for details.</p>
+                
+                <table>
+                    <thead class="sticky-table-header">
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Publication Year</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+                    <tr>
+                        <td>The Silent Patient</td>
+                        <td>Alex Michaelides</td>
+                        <td>Mystery &amp; Thriller</td>
+                        <td>2019</td>
+                        <td class="availability-available">Available</td>
+                    </tr>
+                    <tr>
+                        <td>Project Hail Mary</td>
+                        <td>Andy Weir</td>
+                        <td>Science Fiction</td>
+                        <td>2021</td>
+                        <td class="availability-checkedout">Checked Out</td>
+                    </tr>
+                    <tr>
+                        <td>Educated: A Memoir</td>
+                        <td>Tara Westover</td>
+                        <td>Biography</td>
+                        <td>2018</td>
+                        <td class="availability-available">Available</td>
+                    </tr>
+                    <tr>
+                        <td>The Midnight Library</td>
+                        <td>Matt Haig</td>
+                        <td>Fiction</td>
+                        <td>2020</td>
+                        <td class="availability-checkedout">Checked Out</td>
+                    </tr>
+                    <tr>
+                        <td>Klara and the Sun</td>
+                        <td>Kazuo Ishiguro</td>
+                        <td>Science Fiction</td>
+                        <td>2021</td>
+                        <td class="availability-available">Available</td>
+                    </tr>
+                    <tr>
+                        <td>The Four Winds</td>
+                        <td>Kristin Hannah</td>
+                        <td>Historical Fiction</td>
+                        <td>2021</td>
+                        <td class="availability-available">Available</td>
+                    </tr>
+                </table>
+            </section>
+            
+            <!-- Borrower Information Section -->
+            <section id="borrowers" class="content-section">
+                <h2>Borrower Information</h2>
+                
+                <h3>Current Borrowers with Active Loans</h3>
+                <table>
+                    <tr>
+                        <th>Borrower ID</th>
+                        <th>Name</th>
+                        <th>Membership Type</th>
+                        <th>Books Borrowed</th>
+                        <th>Due Dates</th>
+                    </tr>
+                    <tr>
+                        <td>LIB00123</td>
+                        <td>Jennifer Parker</td>
+                        <td>Premium</td>
+                        <td>
+                            <ul>
+                                <li>The Silent Patient</li>
+                                <li>Klara and the Sun</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>10/15/2023</li>
+                                <li>10/18/2023</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>LIB00347</td>
+                        <td>Robert Johnson</td>
+                        <td>Standard</td>
+                        <td>
+                            <ul>
+                                <li>Project Hail Mary</li>
+                            </ul>
+                        </td>
+                        <td>
+                            <ul>
+                                <li>10/10/2023</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
+                
+                <h3>Membership Benefits</h3>
+                <ol>
+                    <li>Borrow up to 15 items (depending on membership level)</li>
+                    <li>Access to digital resources and databases</li>
+                    <li>Reserve meeting rooms and study spaces</li>
+                    <li>Free interlibrary loan services</li>
+                    <li>Discounts on library programs and events</li>
+                </ol>
+            </section>
+            
+            <!-- Library Hours Section -->
+            <section id="hours" class="content-section">
+                <h2>Library Hours &amp; Locations</h2>
+                
+                <h3>Main Library Hours</h3>
+                <table>
+                    <tr>
+                        <th>Day</th>
+                        <th>Opening Hours</th>
+                        <th>Notes</th>
+                    </tr>
+                    <tr>
+                        <td>Monday - Thursday</td>
+                        <td>9:00 AM - 9:00 PM</td>
+                        <td>Full services available</td>
+                    </tr>
+                    <tr>
+                        <td>Friday - Saturday</td>
+                        <td>9:00 AM - 6:00 PM</td>
+                        <td>Limited services after 5 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>12:00 PM - 6:00 PM</td>
+                        <td>No meeting room reservations</td>
+                    </tr>
+                </table>
+                
+                <h3>Branch Locations</h3>
+                <ul>
+                    <li><strong>Central Library:</strong> 123 Knowledge Avenue</li>
+                    <li><strong>North Branch:</strong> 456 Maple Street</li>
+                    <li><strong>South Branch:</strong> 789 Oak Boulevard</li>
+                    <li><strong>East Branch:</strong> 101 Pine Road</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    
+    <!-- Fixed Footer -->
+    <footer id="main-footer">
+        <p>City Central Library System &copy; 2023 | 123 Knowledge Avenue, Central City | (555) 123-4500 | info@citylibrary.org</p>
+        <p>Valid XHTML 1.0 Strict | Last updated: October 1, 2023</p>
+    </footer>
+</body>
+</html>

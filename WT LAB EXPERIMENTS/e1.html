@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport for Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page Title -->
+    <title>Understanding HTML Head Tags - Complete Guide</title>
+    
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="A comprehensive guide to various HTML head tags and their usage in web development">
+    
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="HTML, CSS, JavaScript, Web Development, Head Tags, Meta Tags">
+    
+    <!-- Author Information -->
+    <meta name="author" content="Web Development Team">
+    
+    <!-- Robots Meta Tag -->
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="HTML Head Tags Guide">
+    <meta property="og:description" content="Learn about various HTML head tags">
+    <meta property="og:image" content="https://example.com/image.jpg">
+    <meta property="og:url" content="https://example.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="HTML Head Tags Guide">
+    <meta name="twitter:description" content="Learn about various HTML head tags">
+    
+    <!-- Favicon Links -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- External JavaScript -->
+    <script src="script.js" defer></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://example.com/html-head-tags">
+    
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="/feed.xml">
+    
+    <!-- Manifest for PWA -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#3b82f6">
+    
+    <!-- Refresh/Redirect -->
+    <!-- <meta http-equiv="refresh" content="30"> -->
+    <!-- <meta http-equiv="refresh" content="5;url=https://example.com/new-page"> -->
+    
+    <!-- Character Set Declaration -->
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    
+    <!-- Compatibility Mode -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Base URL -->
+    <!-- <base href="https://example.com/"> -->
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <h1>Understanding HTML Head Tags</h1>
+        <nav>
+            <ul>
+                <li><a href="#meta-tags">Meta Tags</a></li>
+                <li><a href="#links">Link Tags</a></li>
+                <li><a href="#script">Script Tags</a></li>
+                <li><a href="#styles">Style Tags</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <!-- Main Content Section -->
+    <main>
+        <section id="meta-tags">
+            <h2>Meta Tags in Head</h2>
+            <p>Meta tags provide metadata about the HTML document. Metadata is not displayed on the page but is used by browsers and search engines.</p>
+            <div class="example">
+                <h3>Common Meta Tags:</h3>
+                <ul>
+                    <li><strong>charset:</strong> Defines character encoding (UTF-8 recommended)</li>
+                    <li><strong>viewport:</strong> Controls layout on mobile devices</li>
+                    <li><strong>description:</strong> Brief description for search results</li>
+                    <li><strong>keywords:</strong> Keywords for search engines</li>
+                    <li><strong>author:</strong> Author of the page</li>
+                    <li><strong>robots:</strong> Instructions for search engine crawlers</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="links">
+            <h2>Link Tags in Head</h2>
+            <p>Link tags define relationships between the current document and external resources.</p>
+            <div class="example">
+                <h3>Common Link Tags:</h3>
+                <ul>
+                    <li><strong>Stylesheets:</strong> Connect CSS files</li>
+                    <li><strong>Favicon:</strong> Browser tab icon</li>
+                    <li><strong>Canonical URL:</strong> Preferred URL for duplicate content</li>
+                    <li><strong>Alternate feeds:</strong> RSS or Atom feeds</li>
+                    <li><strong>Preconnect:</strong> Early connection to external domains</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="script">
+            <h2>Script Tags in Head</h2>
+            <p>Script tags are used to include or reference JavaScript code.</p>
+            <div class="example">
+                <h3>Script Tag Attributes:</h3>
+                <ul>
+                    <li><strong>src:</strong> Location of external JavaScript file</li>
+                    <li><strong>async:</strong> Download script without blocking rendering</li>
+                    <li><strong>defer:</strong> Execute after document is parsed</li>
+                    <li><strong>type:</strong> MIME type of the script</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="styles">
+            <h2>Style Tags in Head</h2>
+            <p>Style tags contain CSS rules that apply to the document.</p>
+            <div class="example">
+                <h3>Inline Styles Example:</h3>
+                <pre>
+&lt;style&gt;
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+    h1 {
+        color: #333;
+    }
+&lt;/style&gt;
+                </pre>
+            </div>
+        </section>
+        
+        <section id="table">
+            <h2>Head Tag Reference Table</h2>
+            <table border="1" cellpadding="10" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Tag</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>&lt;title&gt;</td>
+                        <td>Page title in browser tab</td>
+                        <td>&lt;title&gt;My Page&lt;/title&gt;</td>
+                    </tr>
+                    <tr>
+                        <td>&lt;meta&gt;</td>
+                        <td>Metadata about the document</td>
+                        <td>&lt;meta name="description" content="..."&gt;</td>
+                    </tr>
+                    <tr>
+                        <td>&lt;link&gt;</td>
+                        <td>Link to external resources</td>
+                        <td>&lt;link rel="stylesheet" href="style.css"&gt;</td>
+                    </tr>
+                    <tr>
+                        <td>&lt;script&gt;</td>
+                        <td>Embed or reference JavaScript</td>
+                        <td>&lt;script src="app.js"&gt;&lt;/script&gt;</td>
+                    </tr>
+                    <tr>
+                        <td>&lt;style&gt;</td>
+                        <td>Embed CSS styles</td>
+                        <td>&lt;style&gt;body { color: red; }&lt;/style&gt;</td>
+                    </tr>
+                    <tr>
+                        <td>&lt;base&gt;</td>
+                        <td>Base URL for relative links</td>
+                        <td>&lt;base href="https://example.com/"&gt;</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <h3>HTML Head Tags Demonstration</h3>
+            <p>This page demonstrates various tags that can be used inside the &lt;head&gt; section of an HTML document.</p>
+            
+            <div class="footer-sections">
+                <div class="footer-section">
+                    <h4>Key Points:</h4>
+                    <ul>
+                        <li>Head section contains metadata</li>
+                        <li>Not displayed on the page</li>
+                        <li>Essential for SEO</li>
+                        <li>Controls page behavior</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Common Uses:</h4>
+                    <ul>
+                        <li>Character encoding</li>
+                        <li>Viewport settings</li>
+                        <li>External resources</li>
+                        <li>Search engine optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Best Practices:</h4>
+                    <ul>
+                        <li>Always include charset</li>
+                        <li>Use responsive viewport</li>
+                        <li>Add descriptive title</li>
+                        <li>Include meta description</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 HTML Head Tags Guide. All rights reserved.</p>
+                <p>Created for educational purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inline CSS Styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            background-color: #3b82f6;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            margin-bottom: 1rem;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        section {
+            background-color: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #3b82f6;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        h3 {
+            color: #4b5563;
+            margin: 1rem 0;
+        }
+        
+        .example {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+        
+        ul {
+            padding-left: 1.5rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        
+        th {
+            background-color: #3b82f6;
+            color: white;
+            text-align: left;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        pre {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+        
+        footer {
+            background-color: #1e293b;
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .footer-section h4 {
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.5rem;
+            color: #cbd5e1;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+            color: #94a3b8;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            main {
+                padding: 0 1rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    <!-- Inline JavaScript -->
+    <script>
+        // Function to highlight active navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add active class based on scroll position
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                const navHeight = document.querySelector('header').offsetHeight;
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - navHeight;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+        
+        // Function to show current date and time
+        function showDateTime() {
+            const now = new Date();
+            alert('Current Date and Time: ' + now.toLocaleString());
+        }
+        
+        // Function to demonstrate head tag importance
+        function showHeadInfo() {
+            const headTags = document.head.children;
+            let info = 'Head Tags in this document:\n\n';
+            
+            for (let tag of headTags) {
+                if (tag.tagName) {
+                    info += tag.tagName + ': ' + (tag.getAttribute('href') || tag.getAttribute('src') || tag.textContent.substring(0, 50) || 'No content') + '\n';
+                }
+            }
+            
+            alert(info);
+        }
+    </script>
+</body>
+</html>
